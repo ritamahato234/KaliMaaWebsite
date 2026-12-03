@@ -1,0 +1,6 @@
+{
+  "name": "মায়ের আশ্রয় | Maa'r Ashroy",
+  "description": "যেখানে ভক্তি, সুর আর মায়ের আশীর্বাদ একসাথে মিশে যায় — A serene Bengali devotional experience dedicated to Maa Kali, Maa Tara, Shyama Sangeet, and the sacred temples of West Bengal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

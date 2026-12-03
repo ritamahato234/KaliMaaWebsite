@@ -1,0 +1,4255 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>মায়ের আশ্রয় | Maa'r Ashroy — জয় মা কালী</title>
+  <meta name="description" content="যেখানে ভক্তি, সুর আর মায়ের আশীর্বাদ একসাথে মিশে যায় — A serene Bengali devotional experience dedicated to Maa Kali, Maa Tara, Shyama Sangeet, and the sacred temples of West Bengal." />
+  <meta property="og:title" content="মায়ের আশ্রয় | Maa'r Ashroy — জয় মা কালী" />
+  <meta property="og:description" content="যেখানে ভক্তি, সুর আর মায়ের আশীর্বাদ একসাথে মিশে যায় — Explore the sacred forms of Maa, West Bengal's historic Kali & Tara temples, Shyama Sangeet, and virtual Pushpanjali." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts: Noto Serif Bengali, Noto Sans Bengali, Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Three.js via CDN (graceful fallback if unavailable) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+
+  <style>
+    :root {
+      --sindoor: #8E151B;
+      --vermilion: #B52A22;
+      --gold: #D6AD60;
+      --gold-soft: #E8CA8B;
+      --diya: #FFB45B;
+      --midnight: #10182C;
+      --ivory: #F5EBDD;
+      --ivory-muted: #D9CBB8;
+      --charcoal: #191313;
+      --sanctum: #130D0E;
+      --card-surface: rgba(28, 18, 20, 0.84);
+      --card-surface-alt: rgba(16, 24, 44, 0.72);
+      --hairline: rgba(214, 173, 96, 0.22);
+      --hairline-strong: rgba(214, 173, 96, 0.48);
+      --font-serif-bn: 'Noto Serif Bengali', Georgia, serif;
+      --font-sans-bn: 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+      --font-display-en: 'Cinzel', Georgia, serif;
+      --ease-sacred: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--charcoal);
+      color: var(--ivory);
+      font-family: var(--font-sans-bn);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 90% 60% at 50% 0%, rgba(142, 21, 27, 0.22) 0%, transparent 65%),
+        radial-gradient(circle at 80% 35%, rgba(16, 24, 44, 0.65) 0%, transparent 55%),
+        linear-gradient(180deg, #120D0E 0%, #191313 40%, #121524 75%, #160D0E 100%);
+      color: var(--ivory);
+      overflow-x: clip;
+      padding-bottom: 112px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--diya);
+      outline-offset: 3px;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ========================
+       HEADER / TOP NAVIGATION
+       ======================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 90;
+      background: rgba(20, 14, 15, 0.86);
+      border-bottom: 1px solid var(--hairline);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .brand-link {
+      font-family: var(--font-serif-bn);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-bindi {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--diya) 0%, var(--sindoor) 75%);
+      box-shadow: 0 0 10px rgba(255, 180, 91, 0.7);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ivory-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 6px 2px;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      transform: scaleX(0);
+      transition: transform 0.25s var(--ease-sacred);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold-soft);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--sindoor), var(--vermilion));
+      border: 1px solid rgba(214, 173, 96, 0.45);
+      color: var(--ivory);
+      font-size: 0.875rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.2s var(--ease-sacred), box-shadow 0.2s ease;
+    }
+
+    .header-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(181, 42, 34, 0.42);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      padding: 8px;
+      min-width: 44px;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      color: var(--gold-soft);
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 64px;
+      left: 0;
+      right: 0;
+      background: rgba(20, 14, 15, 0.97);
+      border-bottom: 1px solid var(--hairline-strong);
+      padding: 20px 24px 28px;
+      z-index: 89;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      padding: 10px 4px;
+      border-bottom: 1px solid rgba(214, 173, 96, 0.12);
+      color: var(--ivory);
+      font-size: 1rem;
+    }
+
+    /* ========================
+       ALPANA & SECTION HEADERS
+       ======================== */
+    .section {
+      padding: 92px 0;
+      position: relative;
+    }
+
+    .section-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 0 auto 24px;
+      max-width: 520px;
+      opacity: 0.85;
+    }
+
+    .section-divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(214, 173, 96, 0.55), transparent);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 48px;
+    }
+
+    .section-kicker {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--diya);
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-serif-bn);
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      font-weight: 700;
+      color: var(--ivory);
+      line-height: 1.25;
+      text-wrap: balance;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--ivory-muted);
+      line-height: 1.7;
+    }
+
+    /* ========================
+       HERO SECTION
+       ======================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 112px 24px 88px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255, 180, 91, 0.18) 0%, rgba(142, 21, 27, 0.28) 28%, rgba(16, 24, 44, 0.72) 64%, #120C0D 100%);
+    }
+
+    #hero-canvas-container {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    #hero-fallback-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .temple-silhouette {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1440px, 120vw);
+      height: auto;
+      z-index: 2;
+      opacity: 0.34;
+      pointer-events: none;
+    }
+
+    .hanging-bells {
+      position: absolute;
+      top: 62px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 5% 0 4%;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .bell-chain.right {
+      margin-right: 175px;
+      animation-delay: -2.4s;
+    }
+
+    .bell-chain {
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: top center;
+      animation: gentleSway 5.5s ease-in-out infinite;
+      cursor: pointer;
+    }
+
+    .bell-chain.ringing {
+      animation: bellStrike 0.7s ease-out;
+    }
+
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+
+    @keyframes bellStrike {
+      0% { transform: rotate(0deg); }
+      20% { transform: rotate(12deg); }
+      45% { transform: rotate(-10deg); }
+      70% { transform: rotate(6deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .hero-ambient-tools {
+      position: absolute;
+      top: 84px;
+      right: 28px;
+      z-index: 15;
+      display: flex;
+      gap: 10px;
+    }
+
+    .ambient-tool-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 68px;
+      min-height: 64px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(25, 19, 19, 0.78);
+      border: 1px solid var(--hairline);
+      color: var(--gold-soft);
+      font-size: 0.78rem;
+      font-weight: 500;
+      transition: border-color 0.2s ease, transform 0.2s var(--ease-sacred), background 0.2s ease;
+    }
+
+    .ambient-tool-btn:hover {
+      border-color: var(--gold);
+      background: rgba(142, 21, 27, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .ambient-tool-btn.playing {
+      border-color: var(--diya);
+      box-shadow: 0 0 18px rgba(255, 180, 91, 0.35);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 6;
+      max-width: 1120px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .hero-text {
+      text-align: left;
+    }
+
+    .hero-greeting {
+      font-size: 0.92rem;
+      color: var(--diya);
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif-bn);
+      font-size: clamp(2.85rem, 5.6vw, 4.75rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ivory);
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.65), 0 0 40px rgba(255, 180, 91, 0.22);
+      margin-bottom: 14px;
+      text-wrap: balance;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-serif-bn);
+      font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+      font-weight: 600;
+      color: var(--gold-soft);
+      margin-bottom: 14px;
+    }
+
+    .hero-supporting {
+      font-size: 1.08rem;
+      color: var(--ivory-muted);
+      max-width: 52ch;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--sindoor) 0%, var(--vermilion) 100%);
+      border: 1px solid rgba(232, 202, 139, 0.55);
+      color: var(--ivory);
+      font-weight: 600;
+      font-size: 1rem;
+      white-space: nowrap;
+      box-shadow: 0 10px 28px rgba(142, 21, 27, 0.45);
+      transition: transform 0.2s var(--ease-sacred), box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(181, 42, 34, 0.55);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border-radius: 8px;
+      background: rgba(25, 19, 19, 0.72);
+      border: 1px solid var(--hairline-strong);
+      color: var(--gold-soft);
+      font-weight: 600;
+      font-size: 1rem;
+      white-space: nowrap;
+      transition: transform 0.2s var(--ease-sacred), background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(214, 173, 96, 0.14);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* Rotating Devotional Quote Box */
+    .quote-ribbon {
+      padding: 18px 0 4px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .quote-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .quote-text {
+      font-family: var(--font-serif-bn);
+      font-size: 1.15rem;
+      color: var(--ivory);
+      min-height: 2.2em;
+      transition: opacity 0.55s ease, transform 0.55s var(--ease-sacred);
+    }
+
+    .quote-text.fading {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    /* Central Sacred Sanctum Visual */
+    .hero-sanctum {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .halo-ring {
+      position: absolute;
+      width: min(430px, 84vw);
+      height: min(430px, 84vw);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 180, 91, 0.36) 0%, rgba(214, 173, 96, 0.16) 42%, rgba(142, 21, 27, 0.08) 68%, transparent 74%);
+      box-shadow: 0 0 80px rgba(255, 180, 91, 0.24);
+      animation: haloBreath 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes haloBreath {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.05); opacity: 1; }
+    }
+
+    .sanctum-frame {
+      position: relative;
+      width: min(390px, 84vw);
+      padding: 12px;
+      border-radius: 200px 200px 18px 18px;
+      background: linear-gradient(180deg, rgba(35, 19, 22, 0.94) 0%, rgba(18, 13, 14, 0.98) 100%);
+      border: 1.5px solid rgba(214, 173, 96, 0.52);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), inset 0 0 40px rgba(255, 180, 91, 0.08);
+      overflow: hidden;
+    }
+
+    .sanctum-portrait-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 186px 186px 12px 12px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, rgba(142, 21, 27, 0.45), #110A0B);
+    }
+
+    .sanctum-portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .sanctum-portrait-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(18, 12, 13, 0.08) 0%, transparent 45%, rgba(18, 12, 13, 0.72) 100%);
+      pointer-events: none;
+    }
+
+    .incense-smoke {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      width: 140px;
+      height: 180px;
+      transform: translateX(-50%);
+      pointer-events: none;
+      opacity: 0.42;
+      z-index: 3;
+    }
+
+    .smoke-wisp {
+      position: absolute;
+      bottom: 0;
+      width: 24px;
+      height: 70px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 235, 221, 0.35) 0%, transparent 72%);
+      filter: blur(8px);
+      animation: smokeRise 5.5s ease-in-out infinite;
+    }
+
+    .smoke-wisp:nth-child(1) { left: 20%; animation-delay: 0s; }
+    .smoke-wisp:nth-child(2) { left: 48%; animation-delay: 1.8s; }
+    .smoke-wisp:nth-child(3) { left: 72%; animation-delay: 3.4s; }
+
+    @keyframes smokeRise {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      25% { opacity: 0.55; }
+      100% { transform: translateY(-140px) translateX(14px) scale(2.1); opacity: 0; }
+    }
+
+    .hero-diyas-row {
+      display: flex;
+      justify-content: center;
+      gap: 36px;
+      margin-top: -12px;
+      position: relative;
+      z-index: 4;
+    }
+
+    /* CSS Diya Flame */
+    .mini-diya {
+      position: relative;
+      width: 44px;
+      height: 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .diya-flame {
+      width: 12px;
+      height: 20px;
+      border-radius: 50% 50% 35% 35%;
+      background: radial-gradient(circle at 50% 65%, #FFF8E7 0%, var(--diya) 52%, #E25822 100%);
+      box-shadow: 0 0 18px rgba(255, 180, 91, 0.85), 0 0 34px rgba(226, 88, 34, 0.5);
+      transform-origin: bottom center;
+      animation: flameFlicker 1.7s ease-in-out infinite alternate;
+    }
+
+    .diya-bowl {
+      width: 38px;
+      height: 14px;
+      border-radius: 0 0 22px 22px;
+      background: linear-gradient(180deg, #C79244 0%, #6D471B 100%);
+      border-top: 2px solid var(--gold-soft);
+    }
+
+    @keyframes flameFlicker {
+      0% { transform: scaleY(1) scaleX(1) rotate(-2deg); }
+      50% { transform: scaleY(1.09) scaleX(0.94) rotate(2deg); }
+      100% { transform: scaleY(0.96) scaleX(1.04) rotate(-1deg); }
+    }
+
+    /* Floating Hibiscus CSS Overlay (lightweight accent) */
+    .petal-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .css-petal {
+      position: absolute;
+      top: -40px;
+      width: 16px;
+      height: 22px;
+      border-radius: 80% 20% 70% 30%;
+      background: radial-gradient(circle at 30% 30%, #E03C31 0%, #8E151B 85%);
+      opacity: 0.72;
+      animation: petalFall linear infinite;
+    }
+
+    @keyframes petalFall {
+      0% { transform: translateY(-40px) translateX(0) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.75; }
+      88% { opacity: 0.7; }
+      100% { transform: translateY(105vh) translateX(65px) rotate(320deg); opacity: 0; }
+    }
+
+    /* ========================
+       FORMS OF MAA SECTION
+       ======================== */
+    .forms-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .form-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      padding: 12px 10px;
+      border-radius: 10px;
+      background: rgba(25, 19, 19, 0.72);
+      border: 1px solid var(--hairline);
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s var(--ease-sacred);
+    }
+
+    .form-tab-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1.5px solid rgba(214, 173, 96, 0.45);
+      background: #140D0E;
+      flex-shrink: 0;
+    }
+
+    .form-tab-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .form-tab:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .form-tab.active {
+      background: linear-gradient(180deg, rgba(142, 21, 27, 0.55) 0%, rgba(25, 19, 19, 0.92) 100%);
+      border-color: var(--gold-soft);
+      box-shadow: 0 10px 26px rgba(142, 21, 27, 0.35);
+    }
+
+    .form-tab.active .form-tab-thumb {
+      border-color: var(--diya);
+      box-shadow: 0 0 14px rgba(255, 180, 91, 0.45);
+    }
+
+    .form-tab-bn {
+      font-family: var(--font-serif-bn);
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ivory);
+    }
+
+    .form-tab-en {
+      font-size: 0.74rem;
+      color: var(--ivory-muted);
+    }
+
+    .form-showcase {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 40px;
+      align-items: stretch;
+      padding: 36px;
+      border-radius: 16px;
+      background: var(--card-surface);
+      border: 1px solid var(--hairline);
+    }
+
+    .form-art-stage {
+      position: relative;
+      border-radius: 14px;
+      min-height: 390px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 45%, rgba(255, 180, 91, 0.16) 0%, rgba(16, 24, 44, 0.85) 75%);
+      border: 1px solid rgba(214, 173, 96, 0.28);
+      overflow: hidden;
+      padding: 18px;
+    }
+
+    .form-photo-frame {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 3 / 4;
+      border-radius: 140px 140px 12px 12px;
+      overflow: hidden;
+      border: 1.5px solid rgba(214, 173, 96, 0.48);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      background: #140D0E;
+    }
+
+    .form-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .form-photo-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 28px 14px 12px;
+      background: linear-gradient(180deg, transparent 0%, rgba(16, 10, 11, 0.88) 100%);
+      text-align: center;
+      font-family: var(--font-serif-bn);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+    }
+
+    .form-art-stage.revealing {
+      animation: sanctumReveal 0.45s var(--ease-sacred);
+    }
+
+    @keyframes sanctumReveal {
+      from { opacity: 0.35; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .form-details {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .form-meta-line {
+      font-size: 0.85rem;
+      color: var(--diya);
+      margin-bottom: 10px;
+    }
+
+    .form-title-bn {
+      font-family: var(--font-serif-bn);
+      font-size: clamp(1.85rem, 3vw, 2.5rem);
+      font-weight: 700;
+      color: var(--ivory);
+      line-height: 1.2;
+    }
+
+    .form-title-en {
+      font-family: var(--font-display-en);
+      font-size: 1.05rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      margin-bottom: 18px;
+    }
+
+    .form-desc {
+      font-size: 1.02rem;
+      color: var(--ivory-muted);
+      line-height: 1.8;
+      margin-bottom: 22px;
+    }
+
+    .form-temple-note {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: rgba(16, 24, 44, 0.65);
+      border: 1px solid rgba(214, 173, 96, 0.22);
+      margin-bottom: 24px;
+    }
+
+    .form-temple-note strong {
+      color: var(--gold-soft);
+      display: block;
+      font-size: 0.86rem;
+      margin-bottom: 4px;
+    }
+
+    .form-temple-note span {
+      color: var(--ivory);
+      font-size: 0.95rem;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* ========================
+       TEMPLES & WEST BENGAL MAP
+       ======================== */
+    .temples-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .map-panel {
+      padding: 24px;
+      border-radius: 16px;
+      background: var(--card-surface-alt);
+      border: 1px solid var(--hairline);
+    }
+
+    .map-panel-title {
+      font-family: var(--font-serif-bn);
+      font-size: 1.15rem;
+      color: var(--gold-soft);
+      margin-bottom: 6px;
+    }
+
+    .map-panel-hint {
+      font-size: 0.85rem;
+      color: var(--ivory-muted);
+      margin-bottom: 16px;
+    }
+
+    .wb-map-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .map-marker {
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-sacred);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .map-marker:hover,
+    .map-marker.active {
+      transform: scale(1.25);
+    }
+
+    .map-marker circle.pin-core {
+      fill: var(--diya);
+      stroke: var(--ivory);
+      stroke-width: 1.5;
+    }
+
+    .map-marker.active circle.pin-core {
+      fill: var(--vermilion);
+      stroke: var(--gold-soft);
+      stroke-width: 2.2;
+    }
+
+    .temple-selector-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .temple-pill-btn {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: rgba(25, 19, 19, 0.72);
+      border: 1px solid var(--hairline);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .temple-pill-btn:hover {
+      border-color: var(--gold);
+    }
+
+    .temple-pill-btn.active {
+      background: rgba(142, 21, 27, 0.45);
+      border-color: var(--gold-soft);
+    }
+
+    .temple-pill-bn {
+      display: block;
+      font-family: var(--font-serif-bn);
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ivory);
+    }
+
+    .temple-pill-loc {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ivory-muted);
+    }
+
+    .temple-detail-card {
+      border-radius: 16px;
+      background: var(--card-surface);
+      border: 1px solid var(--hairline);
+      overflow: hidden;
+    }
+
+    .temple-visual-header {
+      position: relative;
+      height: 230px;
+      background: radial-gradient(circle at 50% 60%, rgba(255, 180, 91, 0.22) 0%, rgba(142, 21, 27, 0.25) 45%, #120D0E 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--hairline);
+      overflow: hidden;
+    }
+
+    .temple-visual-caption {
+      position: absolute;
+      bottom: 12px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--gold-soft);
+      background: rgba(18, 12, 13, 0.78);
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(214, 173, 96, 0.2);
+    }
+
+    .temple-body {
+      padding: 26px;
+    }
+
+    .temple-name-bn {
+      font-family: var(--font-serif-bn);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--ivory);
+      margin-bottom: 4px;
+    }
+
+    .temple-meta-row {
+      font-size: 0.88rem;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .temple-info-block {
+      margin-bottom: 14px;
+    }
+
+    .temple-info-block h4 {
+      font-size: 0.84rem;
+      color: var(--diya);
+      margin-bottom: 4px;
+    }
+
+    .temple-info-block p {
+      font-size: 0.96rem;
+      color: var(--ivory-muted);
+      line-height: 1.7;
+    }
+
+    /* Temple Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(10, 7, 8, 0.82);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      background: #1B1314;
+      border: 1px solid var(--hairline-strong);
+      padding: 28px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline);
+      color: var(--gold-soft);
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: rgba(142, 21, 27, 0.45);
+    }
+
+    /* ========================
+       MUSIC LIBRARY SECTION
+       ======================== */
+    .music-categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .music-cat-card {
+      text-align: left;
+      padding: 22px;
+      border-radius: 14px;
+      background: var(--card-surface);
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s var(--ease-sacred), border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .music-cat-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+    }
+
+    .music-cat-card.active {
+      background: linear-gradient(155deg, rgba(142, 21, 27, 0.52) 0%, rgba(25, 19, 19, 0.94) 100%);
+      border-color: var(--gold-soft);
+    }
+
+    .music-cat-bn {
+      font-family: var(--font-serif-bn);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ivory);
+      margin-bottom: 2px;
+    }
+
+    .music-cat-en {
+      font-size: 0.85rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .music-cat-desc {
+      font-size: 0.9rem;
+      color: var(--ivory-muted);
+      line-height: 1.6;
+    }
+
+    .music-cat-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--diya);
+      padding-top: 12px;
+      border-top: 1px solid rgba(214, 173, 96, 0.14);
+    }
+
+    .artists-strip {
+      padding: 28px;
+      border-radius: 14px;
+      background: rgba(16, 24, 44, 0.55);
+      border: 1px solid var(--hairline);
+    }
+
+    .artists-title {
+      font-family: var(--font-serif-bn);
+      font-size: 1.25rem;
+      color: var(--gold-soft);
+      margin-bottom: 18px;
+    }
+
+    .artists-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .artist-item {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: rgba(25, 19, 19, 0.65);
+      border: 1px solid rgba(214, 173, 96, 0.16);
+    }
+
+    .artist-name {
+      font-family: var(--font-serif-bn);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ivory);
+      margin-bottom: 3px;
+    }
+
+    .artist-role {
+      font-size: 0.84rem;
+      color: var(--ivory-muted);
+      line-height: 1.5;
+    }
+
+    /* ========================
+       VIRTUAL PUJA SECTION
+       ======================== */
+    .puja-wrapper {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+      padding: 36px;
+      border-radius: 16px;
+      background: var(--card-surface);
+      border: 1px solid var(--hairline);
+    }
+
+    .puja-altar {
+      position: relative;
+      min-height: 410px;
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255, 180, 91, 0.18) 0%, rgba(142, 21, 27, 0.25) 45%, #110B0C 90%);
+      border: 1px solid rgba(214, 173, 96, 0.32);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 20px;
+      overflow: hidden;
+    }
+
+    .puja-bell-top {
+      cursor: pointer;
+      transform-origin: top center;
+      transition: transform 0.2s ease;
+    }
+
+    .puja-bell-top.ringing {
+      animation: bellStrike 0.7s ease-out;
+    }
+
+    .charan-stage {
+      position: relative;
+      width: 240px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .offered-flowers-pile {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .offered-hibiscus {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      animation: flowerDrop 0.85s var(--ease-sacred) forwards;
+    }
+
+    @keyframes flowerDrop {
+      0% { transform: translateY(-140px) scale(1.25) rotate(-30deg); opacity: 0; }
+      35% { opacity: 1; }
+      100% { transform: translateY(0) scale(1) rotate(var(--rot, 0deg)); opacity: 0.96; }
+    }
+
+    .puja-diyas-shelf {
+      display: flex;
+      gap: 28px;
+      align-items: flex-end;
+      min-height: 44px;
+    }
+
+    .puja-diya .diya-flame {
+      opacity: 0;
+      transform: scale(0.3);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .puja-diya.lit .diya-flame {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .puja-controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .puja-disclaimer {
+      font-size: 0.84rem;
+      color: var(--ivory-muted);
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: rgba(16, 24, 44, 0.55);
+      border: 1px solid rgba(214, 173, 96, 0.2);
+    }
+
+    .puja-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .puja-action-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: rgba(25, 19, 19, 0.86);
+      border: 1px solid var(--hairline-strong);
+      transition: transform 0.2s var(--ease-sacred), background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .puja-action-btn:hover {
+      background: rgba(142, 21, 27, 0.42);
+      border-color: var(--gold-soft);
+      transform: translateY(-2px);
+    }
+
+    .puja-action-btn span.main {
+      font-family: var(--font-serif-bn);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ivory);
+    }
+
+    .puja-action-btn span.sub {
+      font-size: 0.8rem;
+      color: var(--gold);
+    }
+
+    .puja-message-box {
+      padding: 16px;
+      border-radius: 10px;
+      background: rgba(142, 21, 27, 0.24);
+      border: 1px solid rgba(214, 173, 96, 0.34);
+      font-family: var(--font-serif-bn);
+      font-size: 1.05rem;
+      color: var(--gold-soft);
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+    }
+
+    .puja-altar-deity {
+      position: relative;
+      width: 132px;
+      aspect-ratio: 3 / 4;
+      border-radius: 70px 70px 10px 10px;
+      overflow: hidden;
+      border: 1.5px solid rgba(214, 173, 96, 0.55);
+      box-shadow: 0 0 32px rgba(255, 180, 91, 0.22);
+      margin-top: 8px;
+      background: #140D0E;
+    }
+
+    .puja-altar-deity img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .puja-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--ivory-muted);
+    }
+
+    .puja-reset-btn {
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--hairline);
+      font-size: 0.85rem;
+      color: var(--ivory-muted);
+    }
+
+    .puja-reset-btn:hover {
+      border-color: var(--gold);
+      color: var(--ivory);
+    }
+
+    /* ========================
+       SANDHYA AARTI SECTION
+       ======================== */
+    .aarti-stage {
+      position: relative;
+      border-radius: 18px;
+      padding: 48px 28px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 45%, rgba(142, 21, 27, 0.35) 0%, rgba(16, 24, 44, 0.85) 65%, #110B0C 100%);
+      border: 1px solid var(--hairline);
+      overflow: hidden;
+    }
+
+    .aarti-deity-backdrop {
+      position: relative;
+      width: 170px;
+      aspect-ratio: 3 / 4;
+      margin: 0 auto -95px;
+      border-radius: 90px 90px 14px 14px;
+      overflow: hidden;
+      border: 1.5px solid rgba(214, 173, 96, 0.45);
+      box-shadow: 0 0 48px rgba(255, 180, 91, 0.24);
+      opacity: 0.9;
+      z-index: 2;
+    }
+
+    .aarti-deity-backdrop img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .aarti-rays {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(560px, 95vw);
+      height: min(560px, 95vw);
+      transform: translate(-50%, -50%);
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 180, 91, 0.14) 0deg 10deg,
+        transparent 10deg 28deg
+      );
+      border-radius: 50%;
+      opacity: 0.22;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+
+    .aarti-stage.active .aarti-rays {
+      opacity: 0.72;
+      animation: rotateRays 28s linear infinite;
+    }
+
+    @keyframes rotateRays {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    .aarti-lamp-orbit {
+      position: relative;
+      width: 240px;
+      height: 190px;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+    }
+
+    .panchapradip-mover {
+      transition: transform 0.5s ease;
+    }
+
+    .aarti-stage.active .panchapradip-mover {
+      animation: aartiCircle 5.4s ease-in-out infinite;
+    }
+
+    @keyframes aartiCircle {
+      0% { transform: translate(0px, 14px) scale(1); }
+      25% { transform: translate(42px, -8px) scale(1.04); }
+      50% { transform: translate(0px, -32px) scale(1.06); }
+      75% { transform: translate(-42px, -8px) scale(1.04); }
+      100% { transform: translate(0px, 14px) scale(1); }
+    }
+
+    .aarti-controls {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    /* ========================
+       ABOUT & CULTURAL DETAILS
+       ======================== */
+    .culture-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .about-card {
+      padding: 32px;
+      border-radius: 16px;
+      background: var(--card-surface);
+      border: 1px solid var(--hairline);
+    }
+
+    .about-card h3 {
+      font-family: var(--font-serif-bn);
+      font-size: 1.55rem;
+      color: var(--gold-soft);
+      margin-bottom: 14px;
+    }
+
+    .about-card p {
+      color: var(--ivory-muted);
+      line-height: 1.85;
+      margin-bottom: 14px;
+    }
+
+    .traditions-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .tradition-item {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: rgba(16, 24, 44, 0.55);
+      border: 1px solid var(--hairline);
+    }
+
+    .tradition-item strong {
+      display: block;
+      font-family: var(--font-serif-bn);
+      color: var(--gold-soft);
+      font-size: 1rem;
+      margin-bottom: 2px;
+    }
+
+    .tradition-item span {
+      font-size: 0.84rem;
+      color: var(--ivory-muted);
+    }
+
+    /* ========================
+       PERSISTENT MUSIC PLAYER BAR
+       ======================== */
+    .music-player-dock {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(980px, calc(100vw - 24px));
+      z-index: 100;
+      border-radius: 14px;
+      background: rgba(24, 15, 16, 0.92);
+      border: 1px solid var(--hairline-strong);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.72);
+      padding: 10px 18px 12px;
+    }
+
+    .player-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .player-time {
+      font-size: 0.75rem;
+      color: var(--ivory-muted);
+      min-width: 40px;
+    }
+
+    .player-seek {
+      flex: 1;
+      height: 5px;
+      accent-color: var(--diya);
+      cursor: pointer;
+    }
+
+    .player-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .player-track-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .player-emblem {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--sindoor), #3A0A0D);
+      border: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--gold-soft);
+    }
+
+    .player-meta {
+      min-width: 0;
+    }
+
+    .player-title {
+      font-family: var(--font-serif-bn);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ivory);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-sub {
+      font-size: 0.78rem;
+      color: var(--gold);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .player-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ivory);
+      border: 1px solid rgba(214, 173, 96, 0.25);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .player-btn:hover {
+      background: rgba(214, 173, 96, 0.16);
+    }
+
+    .player-btn-play {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--gold-soft), var(--diya));
+      color: #191313;
+      border: none;
+      font-weight: 700;
+    }
+
+    .player-btn-play:hover {
+      background: linear-gradient(135deg, #F5DCA2, var(--gold));
+      transform: scale(1.04);
+    }
+
+    .player-right-tools {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .volume-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .volume-slider {
+      width: 74px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .playlist-toggle-btn {
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--hairline);
+      font-size: 0.8rem;
+      color: var(--gold-soft);
+      white-space: nowrap;
+    }
+
+    .playlist-toggle-btn:hover {
+      border-color: var(--gold);
+      background: rgba(142, 21, 27, 0.3);
+    }
+
+    .playlist-drawer {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--hairline);
+      grid-template-columns: 1fr 220px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .playlist-drawer.open {
+      display: grid;
+    }
+
+    .playlist-items {
+      max-height: 190px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .playlist-item-btn {
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+      font-size: 0.82rem;
+    }
+
+    .playlist-item-btn.active {
+      border-color: var(--gold);
+      background: rgba(142, 21, 27, 0.42);
+    }
+
+    .yt-frame-box {
+      width: 220px;
+      height: 124px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      background: #0B0809;
+      position: relative;
+    }
+
+    /* Keep YouTube player mounted even when drawer is closed without display:none */
+    .yt-hidden-host {
+      position: fixed;
+      bottom: 92px;
+      right: 16px;
+      width: 220px;
+      height: 124px;
+      opacity: 0.001;
+      pointer-events: none;
+      z-index: 95;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .yt-hidden-host.visible {
+      opacity: 1;
+      pointer-events: auto;
+      border: 1px solid var(--hairline-strong);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+      z-index: 105;
+    }
+
+    .player-status-notice {
+      font-size: 0.78rem;
+      color: var(--diya);
+      margin-top: 6px;
+      display: none;
+    }
+
+    .player-status-notice.show {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* ========================
+       FOOTER
+       ======================== */
+    .site-footer {
+      background: linear-gradient(180deg, #2A090B 0%, #160A0B 100%);
+      border-top: 1px solid var(--hairline-strong);
+      padding: 56px 0 36px;
+      margin-top: 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 36px;
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif-bn);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+      margin-bottom: 8px;
+    }
+
+    .footer-tagline {
+      color: var(--ivory-muted);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .footer-heading {
+      font-family: var(--font-serif-bn);
+      font-size: 1.05rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--ivory-muted);
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--gold-soft);
+      text-align: left;
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      border-top: 1px solid rgba(214, 173, 96, 0.22);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--ivory-muted);
+    }
+
+    .footer-chant {
+      font-family: var(--font-serif-bn);
+      color: var(--gold-soft);
+      font-weight: 600;
+    }
+
+    /* ========================
+       RESPONSIVE BREAKPOINTS
+       ======================== */
+    @media (max-width: 1024px) {
+      .section {
+        padding: 72px 0;
+      }
+
+      .hero-content,
+      .form-showcase,
+      .temples-layout,
+      .puja-wrapper,
+      .culture-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-content {
+        gap: 36px;
+      }
+
+      .hero-text {
+        text-align: center;
+      }
+
+      .hero-supporting {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .forms-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 780px) {
+      body {
+        padding-bottom: 132px;
+      }
+
+      .container {
+        padding: 0 16px;
+      }
+
+      .header-inner {
+        padding: 10px 16px;
+        gap: 16px;
+      }
+
+      .section {
+        padding: 56px 0;
+      }
+
+      .section-header {
+        margin-bottom: 32px;
+      }
+
+      .nav-links,
+      .header-cta {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .hero {
+        padding: 96px 16px 64px;
+        flex-direction: column;
+      }
+
+      .hanging-bells {
+        display: none;
+      }
+
+      .hero-ambient-tools {
+        position: static;
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+
+      .forms-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .form-showcase {
+        padding: 20px 16px;
+        gap: 24px;
+      }
+
+      .form-art-stage {
+        min-height: 290px;
+        padding: 14px;
+      }
+
+      .map-panel {
+        padding: 18px 14px;
+      }
+
+      .temple-selector-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .temple-body {
+        padding: 20px 16px;
+      }
+
+      .temple-visual-caption {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .artists-strip {
+        padding: 20px 16px;
+      }
+
+      .puja-wrapper {
+        padding: 20px 16px;
+        gap: 24px;
+      }
+
+      .puja-altar {
+        min-height: 360px;
+        padding: 18px 12px;
+      }
+
+      .puja-btn-grid,
+      .traditions-list,
+      .playlist-items {
+        grid-template-columns: 1fr;
+      }
+
+      .aarti-stage {
+        padding: 36px 16px;
+      }
+
+      .about-card {
+        padding: 22px 18px;
+      }
+
+      .modal-card {
+        padding: 20px 16px;
+      }
+
+      .music-player-dock {
+        bottom: 10px;
+        width: calc(100vw - 16px);
+        padding: 8px 12px 10px;
+      }
+
+      .player-main-row {
+        gap: 10px;
+      }
+
+      .player-emblem {
+        width: 36px;
+        height: 36px;
+      }
+
+      .player-btn {
+        width: 34px;
+        height: 34px;
+      }
+
+      .player-btn-play {
+        width: 40px;
+        height: 40px;
+      }
+
+      .playlist-drawer.open {
+        grid-template-columns: 1fr;
+      }
+
+      .volume-wrap {
+        display: none;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions,
+      .form-actions,
+      .aarti-controls {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .hero-actions .btn-primary,
+      .hero-actions .btn-secondary,
+      .form-actions .btn-primary,
+      .form-actions .btn-secondary,
+      .aarti-controls .btn-primary,
+      .aarti-controls .btn-secondary {
+        width: 100%;
+        white-space: normal;
+        text-align: center;
+      }
+
+      .player-time {
+        min-width: 34px;
+        font-size: 0.7rem;
+      }
+
+      .playlist-toggle-btn {
+        padding: 6px 9px;
+        font-size: 0.74rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================
+       STICKY HEADER
+       ======================== -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="#hero" class="brand-link" aria-label="মায়ের আশ্রয় হোম">
+        <span class="brand-bindi" aria-hidden="true"></span>
+        <span>মায়ের আশ্রয়</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#hero" class="active">নীড় · Home</a></li>
+          <li><a href="#forms">মায়ের রূপ · Forms</a></li>
+          <li><a href="#temples">মন্দির · Temples</a></li>
+          <li><a href="#music">শ্যামাসঙ্গীত · Music</a></li>
+          <li><a href="#puja">পূজা · Puja</a></li>
+          <li><a href="#about">পরিচিতি · About</a></li>
+        </ul>
+      </nav>
+
+      <a href="#aarti" class="header-cta">সন্ধ্যা আরতি</a>
+
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="মেনু খুলুন" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <a href="#hero">নীড় · Home</a>
+    <a href="#forms">মায়ের রূপ · Maa's Forms</a>
+    <a href="#temples">মন্দির · Temples</a>
+    <a href="#music">শ্যামাসঙ্গীত · Shyama Sangeet</a>
+    <a href="#puja">পুষ্পাঞ্জলি · Puja</a>
+    <a href="#aarti">সন্ধ্যা আরতি · Evening Aarti</a>
+    <a href="#about">পরিচিতি · About</a>
+  </nav>
+
+  <!-- ========================
+       HERO SECTION
+       ======================== -->
+  <main>
+    <section id="hero" class="hero" aria-label="মায়ের দিব্য উপস্থিতি">
+      <div id="hero-canvas-container" aria-hidden="true"></div>
+      <canvas id="hero-fallback-canvas" aria-hidden="true"></canvas>
+      <div class="petal-layer" id="heroPetalLayer" aria-hidden="true"></div>
+
+      <!-- Hanging Temple Bells -->
+      <div class="hanging-bells">
+        <button type="button" class="bell-chain left" id="heroBellLeft" aria-label="মন্দিরের ঘণ্টা বাজান">
+          <svg width="48" height="106" viewBox="0 0 48 106" fill="none">
+            <line x1="24" y1="0" x2="24" y2="54" stroke="#D6AD60" stroke-width="2" stroke-dasharray="4 3"/>
+            <circle cx="24" cy="56" r="5" fill="#D6AD60"/>
+            <path d="M12 86 C12 68, 17 58, 24 58 C31 58, 36 68, 36 86 L41 92 H7 Z" fill="url(#brassGrad)" stroke="#E8CA8B" stroke-width="1.2"/>
+            <circle cx="24" cy="95" r="4" fill="#FFB45B"/>
+            <defs>
+              <linearGradient id="brassGrad" x1="7" y1="58" x2="41" y2="92" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E8CA8B"/>
+                <stop offset="55%" stop-color="#B8863B"/>
+                <stop offset="100%" stop-color="#6F4B19"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </button>
+
+        <button type="button" class="bell-chain right" id="heroBellRight" aria-label="মন্দিরের ঘণ্টা বাজান">
+          <svg width="48" height="92" viewBox="0 0 48 92" fill="none">
+            <line x1="24" y1="0" x2="24" y2="42" stroke="#D6AD60" stroke-width="2" stroke-dasharray="4 3"/>
+            <circle cx="24" cy="44" r="5" fill="#D6AD60"/>
+            <path d="M12 74 C12 56, 17 46, 24 46 C31 46, 36 56, 36 74 L41 80 H7 Z" fill="url(#brassGrad2)" stroke="#E8CA8B" stroke-width="1.2"/>
+            <circle cx="24" cy="83" r="4" fill="#FFB45B"/>
+            <defs>
+              <linearGradient id="brassGrad2" x1="7" y1="46" x2="41" y2="80" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E8CA8B"/>
+                <stop offset="55%" stop-color="#B8863B"/>
+                <stop offset="100%" stop-color="#6F4B19"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Ambient Sacred Sound Buttons (Shankha & Dhak) -->
+      <div class="hero-ambient-tools">
+        <button type="button" class="ambient-tool-btn" id="shankhaBtn" aria-label="শঙ্খধ্বনি বাজান">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M5 15c0-5 4-10 10-10 3 0 5 2 5 5 0 4-3 8-8 9-3 1-7-1-7-4z"/>
+            <path d="M9 14c1.5-2.5 4-4 7-4"/>
+            <path d="M12 16c1-1.5 2.5-2.5 4.5-2.5"/>
+          </svg>
+          <span>শঙ্খধ্বনি</span>
+        </button>
+        <button type="button" class="ambient-tool-btn" id="dhakBtn" aria-label="ঢাকের শব্দ বাজান">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <ellipse cx="12" cy="7" rx="7" ry="3"/>
+            <path d="M5 7v10c0 1.7 3.1 3 7 3s7-1.3 7-3V7"/>
+            <path d="M5 11l14 4M19 11L5 15"/>
+          </svg>
+          <span>ঢাকের শব্দ</span>
+        </button>
+      </div>
+
+      <!-- Traditional Bengali Navaratna Temple Silhouette -->
+      <svg class="temple-silhouette" viewBox="0 0 1200 320" fill="none" aria-hidden="true">
+        <path d="M0 320 L0 265 L130 265 L155 215 L180 265 L290 265 L320 185 L345 215 L370 155 L395 215 L420 185 L455 265 L495 265 L525 145 L555 180 L580 95 L600 42 L620 95 L645 180 L675 145 L705 265 L745 265 L780 185 L805 215 L830 155 L855 215 L880 185 L910 265 L1020 265 L1045 215 L1070 265 L1200 265 L1200 320 Z" fill="#0B0708"/>
+        <path d="M552 320 V235 C552 205, 648 205, 648 235 V320 Z" fill="#1C0A0C"/>
+      </svg>
+
+      <div class="hero-content">
+        <div class="hero-text">
+          <span class="hero-greeting">শুভ সন্ধ্যা · যেখানে ভক্তি, সুর আর মায়ের আশীর্বাদ একসাথে মিশে যায়</span>
+          <h1 class="hero-title">জয় মা কালী</h1>
+          <p class="hero-subtitle">মায়ের চরণে ভক্তির অর্ঘ্য</p>
+          <p class="hero-supporting">শক্তিরূপিণী, করুণাময়ী, জগজ্জননী — মা সর্বত্র। বাংলার মন্দির-প্রাঙ্গণ, সন্ধ্যার ধুনুচি আর শ্যামাসঙ্গীতের সুরে মায়ের পবিত্র সান্নিধ্য অনুভব করুন।</p>
+
+          <div class="hero-actions">
+            <a href="#forms" class="btn-primary">
+              <span>মায়ের দর্শন করুন</span>
+            </a>
+            <button type="button" class="btn-secondary" id="heroListenBtn">
+              <span>ভক্তিগীতি শুনুন</span>
+            </button>
+          </div>
+
+          <div class="quote-ribbon" aria-live="polite">
+            <span class="quote-label">মায়ের বাণী · ভক্তির আসর</span>
+            <p class="quote-text" id="rotatingQuote">"মা ডাকলে মা কখনো ফিরিয়ে দেন না।"</p>
+          </div>
+        </div>
+
+        <!-- Respectful Traditional Sanctum Artwork of Maa Kali -->
+        <div class="hero-sanctum">
+          <div class="halo-ring" aria-hidden="true"></div>
+          <div class="sanctum-frame">
+            <div class="incense-smoke" aria-hidden="true">
+              <div class="smoke-wisp"></div>
+              <div class="smoke-wisp"></div>
+              <div class="smoke-wisp"></div>
+            </div>
+
+            <div class="sanctum-portrait-wrap">
+              <img
+                src="/assets/aistudio/Vibrant_Kali_Goddess_Temple_Portrait_957323ff.png"
+                alt="শ্রীশ্রী মা কালীর ঐতিহ্যবাহী মন্দির প্রতিমা — জয় মা কালী"
+                class="sanctum-portrait-img"
+              />
+              <div class="sanctum-portrait-scrim" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Animated Brass Diyas in Front of Sanctum -->
+          <div class="hero-diyas-row" aria-hidden="true">
+            <div class="mini-diya"><div class="diya-flame"></div><div class="diya-bowl"></div></div>
+            <div class="mini-diya"><div class="diya-flame" style="animation-delay: -0.6s;"></div><div class="diya-bowl"></div></div>
+            <div class="mini-diya"><div class="diya-flame" style="animation-delay: -1.1s;"></div><div class="diya-bowl"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         FORMS OF MAA SECTION
+         ======================== -->
+    <section id="forms" class="section" aria-labelledby="forms-heading">
+      <div class="container">
+        <div class="section-divider" aria-hidden="true">
+          <span class="section-divider-line"></span>
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="5" stroke="#D6AD60" stroke-width="1.2"/>
+            <path d="M14 2V8M14 20V26M2 14H8M20 14H26M5.5 5.5L9.8 9.8M18.2 18.2L22.5 22.5M22.5 5.5L18.2 9.8M9.8 18.2L5.5 22.5" stroke="#D6AD60" stroke-width="1.2"/>
+          </svg>
+          <span class="section-divider-line"></span>
+        </div>
+
+        <header class="section-header">
+          <span class="section-kicker">মায়ের মাহাত্ম্য</span>
+          <h2 id="forms-heading" class="section-title">মায়ের নানা রূপ · Forms of the Divine Mother</h2>
+          <p class="section-subtitle">বাংলার ভক্তি-ঐতিহ্যে মা ভিন্ন ভিন্ন রূপে ও নামে পূজিতা — প্রতিটি রূপেই প্রকাশিত তাঁর করুণা, শক্তি ও অভয়।</p>
+        </header>
+
+        <div class="forms-grid" id="formsTabs" role="tablist" aria-label="মায়ের সাতটি রূপ"></div>
+
+        <article class="form-showcase" id="formShowcase" aria-live="polite">
+          <div class="form-art-stage" id="formArtStage"></div>
+          <div class="form-details">
+            <span class="form-meta-line" id="formTraditionMeta"></span>
+            <h3 class="form-title-bn" id="formTitleBn"></h3>
+            <p class="form-title-en" id="formTitleEn"></p>
+            <p class="form-desc" id="formDesc"></p>
+
+            <div class="form-temple-note">
+              <strong>প্রসিদ্ধ উপাসনাস্থল · Associated Sacred Places</strong>
+              <span id="formTemplesText"></span>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn-primary" id="formVisitTempleBtn">মন্দির দর্শন</button>
+              <button type="button" class="btn-secondary" id="formPlaySongBtn">এই রূপের ভক্তিগীতি শুনুন</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================
+         FAMOUS TEMPLES SECTION
+         ======================== -->
+    <section id="temples" class="section" aria-labelledby="temples-heading">
+      <div class="container">
+        <div class="section-divider" aria-hidden="true">
+          <span class="section-divider-line"></span>
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path d="M14 3L22 14L14 25L6 14Z" stroke="#D6AD60" stroke-width="1.2"/>
+            <circle cx="14" cy="14" r="3" fill="#FFB45B"/>
+          </svg>
+          <span class="section-divider-line"></span>
+        </div>
+
+        <header class="section-header">
+          <span class="section-kicker">মন্দির পরিক্রমা</span>
+          <h2 id="temples-heading" class="section-title">বাংলার প্রসিদ্ধ কালী ও তারা মন্দির</h2>
+          <p class="section-subtitle">কলকাতা থেকে বীরভূম ও মুর্শিদাবাদ — পশ্চিমবঙ্গের মানচিত্রে চিহ্নিত তীর্থস্থান নির্বাচন করে প্রতিটি মন্দিরের ইতিহাস ও মহিমা জানুন।</p>
+        </header>
+
+        <div class="temples-layout">
+          <!-- Interactive Map of West Bengal -->
+          <div class="map-panel">
+            <h3 class="map-panel-title">পশ্চিমবঙ্গ তীর্থ মানচিত্র · West Bengal Temple Map</h3>
+            <p class="map-panel-hint">যেকোনো প্রদীপ-চিহ্নে ক্লিক করে মন্দিরের বিবরণ দেখুন</p>
+            <div class="wb-map-wrap">
+              <svg id="wbMapSvg" viewBox="0 0 400 500" width="100%" role="img" aria-label="পশ্চিমবঙ্গের কালী ও তারা মন্দিরের মানচিত্র">
+                <defs>
+                  <linearGradient id="wbLand" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#29191B"/>
+                    <stop offset="100%" stop-color="#19121E"/>
+                  </linearGradient>
+                </defs>
+                <!-- Simplified Authentic Silhouette of West Bengal -->
+                <path d="M185 24 L225 22 L245 48 L272 52 L286 78 L254 96 L236 122 L210 135 L204 162 L235 178 L258 205 L242 232 L265 268 L272 308 L296 346 L310 388 L286 432 L254 456 L224 446 L206 462 L176 446 L142 438 L108 408 L92 370 L102 325 L118 286 L112 248 L138 220 L158 188 L175 150 L180 105 L168 65 Z"
+                  fill="url(#wbLand)" stroke="rgba(214,173,96,0.45)" stroke-width="1.8"/>
+                <!-- Bhagirathi-Hooghly River Path -->
+                <path d="M212 168 C222 215, 240 250, 248 292 C254 335, 244 378, 240 436"
+                  fill="none" stroke="rgba(120, 175, 220, 0.35)" stroke-width="2.5" stroke-dasharray="4 3"/>
+                <text x="145" y="255" fill="rgba(245,235,221,0.35)" font-size="11">বীরভূম</text>
+                <text x="200" y="205" fill="rgba(245,235,221,0.35)" font-size="11">মুর্শিদাবাদ</text>
+                <text x="258" y="370" fill="rgba(245,235,221,0.42)" font-size="11">কলকাতা অঞ্চল</text>
+                <g id="wbMapMarkers"></g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Temple Selector + Detail Card -->
+          <div>
+            <div class="temple-selector-strip" id="templeSelectorStrip"></div>
+
+            <article class="temple-detail-card" id="templeDetailCard" aria-live="polite">
+              <div class="temple-visual-header" id="templeVisualHeader"></div>
+              <div class="temple-body">
+                <h3 class="temple-name-bn" id="templeNameBn"></h3>
+                <p class="temple-meta-row" id="templeMetaRow"></p>
+
+                <div class="temple-info-block">
+                  <h4>ঐতিহাসিক পটভূমি · Historical Background</h4>
+                  <p id="templeHistory"></p>
+                </div>
+
+                <div class="temple-info-block">
+                  <h4>ধর্মীয় তাৎপর্য · Religious Significance</h4>
+                  <p id="templeSignificance"></p>
+                </div>
+
+                <div class="form-actions" style="margin-top: 18px;">
+                  <button type="button" class="btn-primary" id="exploreTempleBtn">Explore Temple · বিশদ দর্শন</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         BENGALI DEVOTIONAL MUSIC LIBRARY
+         ======================== -->
+    <section id="music" class="section" aria-labelledby="music-heading">
+      <div class="container">
+        <div class="section-divider" aria-hidden="true">
+          <span class="section-divider-line"></span>
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="10" stroke="#D6AD60" stroke-width="1.2"/>
+            <path d="M11 9.5L19 14L11 18.5Z" fill="#FFB45B"/>
+          </svg>
+          <span class="section-divider-line"></span>
+        </div>
+
+        <header class="section-header">
+          <span class="section-kicker">ভক্তির আসর</span>
+          <h2 id="music-heading" class="section-title">মায়ের গানের আসর</h2>
+          <p class="section-subtitle">ভক্তির সুরে, মায়ের চরণে — শ্যামাসঙ্গীত, রামপ্রসাদী, কমলাকান্ত ও তারা মায়ের গানের চিরন্তন ধারা।</p>
+        </header>
+
+        <div class="music-categories-grid" id="musicCategoriesGrid"></div>
+
+        <div class="artists-strip">
+          <h3 class="artists-title">বাংলা শাক্তগীতির প্রবাদপ্রতিম সাধক ও শিল্পীবৃন্দ</h3>
+          <div class="artists-grid">
+            <div class="artist-item">
+              <div class="artist-name">সাধক রামপ্রসাদ সেন</div>
+              <div class="artist-role">অষ্টাদশ শতাব্দীর শাক্ত কবি ও সাধক — 'রামপ্রসাদী' ধারার প্রবর্তক।</div>
+            </div>
+            <div class="artist-item">
+              <div class="artist-name">কমলাকান্ত ভট্টাচার্য</div>
+              <div class="artist-role">বর্ধমানের প্রখ্যাত শাক্ত সাধক ও পদকর্তা — "মজিল মন ভ্রমরা কালীপদ-নীলকমলে"।</div>
+            </div>
+            <div class="artist-item">
+              <div class="artist-name">পান্নালাল ভট্টাচার্য</div>
+              <div class="artist-role">শ্যামাসঙ্গীতের কালজয়ী কণ্ঠশিল্পী — ভক্তি ও আবেগময় গায়নের অমর ধারা।</div>
+            </div>
+            <div class="artist-item">
+              <div class="artist-name">ধনঞ্জয় ভট্টাচার্য</div>
+              <div class="artist-role">বাংলা ভক্তিগীতি ও আগমনী-শ্যামাসঙ্গীতের প্রথিতযশা কণ্ঠশিল্পী।</div>
+            </div>
+            <div class="artist-item">
+              <div class="artist-name">অনূপ ঘোষাল</div>
+              <div class="artist-role">নজরুলগীতি ও বাংলা ভক্তিগীতির স্বনামধন্য শিল্পী।</div>
+            </div>
+            <div class="artist-item">
+              <div class="artist-name">কাজী নজরুল ইসলাম</div>
+              <div class="artist-role">বিদ্রোহী কবি ও অসংখ্য কালজয়ী শ্যামাসঙ্গীত ও আগমনী গানের রচয়িতা।</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         VIRTUAL PUJA EXPERIENCE
+         ======================== -->
+    <section id="puja" class="section" aria-labelledby="puja-heading">
+      <div class="container">
+        <div class="section-divider" aria-hidden="true">
+          <span class="section-divider-line"></span>
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path d="M14 4C16.5 8.5 16.5 13 14 16C11.5 13 11.5 8.5 14 4Z" fill="#FFB45B"/>
+            <path d="M6 18H22L19 24H9Z" fill="#D6AD60"/>
+          </svg>
+          <span class="section-divider-line"></span>
+        </div>
+
+        <header class="section-header">
+          <span class="section-kicker">ভক্তির অর্ঘ্য</span>
+          <h2 id="puja-heading" class="section-title">মায়ের চরণে পুষ্পাঞ্জলি</h2>
+          <p class="section-subtitle">লাল জবা ফুল, প্রদীপের শিখা আর মন্দিরের ঘণ্টাধ্বনিতে মায়ের চরণে আপনার শ্রদ্ধা ও ভক্তি নিবেদন করুন।</p>
+        </header>
+
+        <div class="puja-wrapper">
+          <!-- Virtual Sanctum Altar -->
+          <div class="puja-altar" id="pujaAltar">
+            <button type="button" class="puja-bell-top" id="pujaTopBell" aria-label="পুজোর ঘণ্টা বাজান">
+              <svg width="58" height="68" viewBox="0 0 58 68" fill="none">
+                <line x1="29" y1="0" x2="29" y2="16" stroke="#D6AD60" stroke-width="2"/>
+                <circle cx="29" cy="18" r="4" fill="#D6AD60"/>
+                <path d="M14 48 C14 29, 20 20, 29 20 C38 20, 44 29, 44 48 L50 54 H8 Z" fill="#C99645" stroke="#F0D290" stroke-width="1.3"/>
+                <circle cx="29" cy="57" r="4.5" fill="#FFB45B"/>
+              </svg>
+            </button>
+
+            <div class="puja-altar-deity">
+              <img src="/assets/aistudio/download__6__be3aa09a.jpg" alt="শ্যামা সুন্দরী মা কালী" loading="lazy" />
+            </div>
+
+            <!-- Maa's Lotus Feet & Offered Flowers -->
+            <div class="charan-stage">
+              <svg viewBox="0 0 240 160" width="240" height="160" role="img" aria-label="মায়ের শ্রীচরণ ও পদ্মাসনের প্রতীক">
+                <!-- Alpana Ring -->
+                <ellipse cx="120" cy="120" rx="108" ry="30" fill="none" stroke="rgba(245, 235, 221, 0.35)" stroke-width="1.5" stroke-dasharray="5 4"/>
+                <ellipse cx="120" cy="120" rx="88" ry="22" fill="rgba(142, 21, 27, 0.32)" stroke="#D6AD60" stroke-width="1.4"/>
+                <!-- Lotus Petals -->
+                <path d="M46 118 C64 96, 86 98, 96 116 C106 94, 134 94, 144 116 C154 98, 176 96, 194 118 Z" fill="#B52A22" stroke="#E8CA8B" stroke-width="1"/>
+                <!-- Sacred Charan Pads (Alpona/Alta style) -->
+                <g fill="#E63946" stroke="#FFB45B" stroke-width="1">
+                  <ellipse cx="96" cy="96" rx="14" ry="26" transform="rotate(-8 96 96)"/>
+                  <ellipse cx="144" cy="96" rx="14" ry="26" transform="rotate(8 144 96)"/>
+                </g>
+                <circle cx="96" cy="94" r="4" fill="#FFD166"/>
+                <circle cx="144" cy="94" r="4" fill="#FFD166"/>
+              </svg>
+              <div class="offered-flowers-pile" id="offeredFlowersPile"></div>
+            </div>
+
+            <!-- Brass Diyas Shelf -->
+            <div class="puja-diyas-shelf" id="pujaDiyasShelf">
+              <div class="mini-diya puja-diya"><div class="diya-flame"></div><div class="diya-bowl"></div></div>
+              <div class="mini-diya puja-diya"><div class="diya-flame"></div><div class="diya-bowl"></div></div>
+              <div class="mini-diya puja-diya"><div class="diya-flame"></div><div class="diya-bowl"></div></div>
+            </div>
+          </div>
+
+          <!-- Interactive Controls -->
+          <div class="puja-controls-panel">
+            <p class="puja-disclaimer">
+              এই অংশটি কেবল ভক্তিমূলক অনুভূতির জন্য একটি ডিজিটাল অভিজ্ঞতা; এটি প্রকৃত ধর্মীয় পূজা বা উপাসনার বিকল্প নয়।
+            </p>
+
+            <div class="puja-btn-grid">
+              <button type="button" class="puja-action-btn" id="btnOfferHibiscus">
+                <span class="main">পুষ্প অর্পণ করুন</span>
+                <span class="sub">লাল জবা ফুল নিবেদন</span>
+              </button>
+
+              <button type="button" class="puja-action-btn" id="btnLightDiya">
+                <span class="main">প্রদীপ জ্বালান</span>
+                <span class="sub">মঙ্গল দীপ প্রজ্জ্বলন</span>
+              </button>
+
+              <button type="button" class="puja-action-btn" id="btnRingBell">
+                <span class="main">ঘণ্টা বাজান</span>
+                <span class="sub">মন্দিরের পবিত্র ঘণ্টাধ্বনি</span>
+              </button>
+
+              <button type="button" class="puja-action-btn" id="btnPushpanjali">
+                <span class="main">চরণে পুষ্পাঞ্জলি</span>
+                <span class="sub">মায়ের চরণে ভক্তির ফুল</span>
+              </button>
+            </div>
+
+            <div class="puja-message-box" id="pujaMessageBox" aria-live="polite">
+              মায়ের চরণে ভক্তিভরে ফুল ও দীপ অর্পণ করুন।
+            </div>
+
+            <div class="puja-status-row">
+              <span id="pujaCounterText" class="tabular-nums">অর্পিত জবা ফুল: ০ · প্রজ্জ্বলিত দীপ: ০/৩</span>
+              <button type="button" class="puja-reset-btn" id="btnResetPuja">পুনরায় সাজান · Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         SANDHYA AARTI SECTION
+         ======================== -->
+    <section id="aarti" class="section" aria-labelledby="aarti-heading">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-kicker">ধূপ ও দীপ</span>
+          <h2 id="aarti-heading" class="section-title">সন্ধ্যা আরতি ও মন্দিরের আবহ</h2>
+          <p class="section-subtitle">গোধূলির আলোয় ধুনুচির ধোঁয়া, পঞ্চপ্রদীপের প্রদক্ষিণ ও শঙ্খ-ঘণ্টার ধ্বনিতে আরতির শান্ত পরিবেশ।</p>
+        </header>
+
+        <div class="aarti-stage" id="aartiStage">
+          <div class="aarti-rays" aria-hidden="true"></div>
+          <div class="incense-smoke" aria-hidden="true" style="bottom: 36px;">
+            <div class="smoke-wisp"></div>
+            <div class="smoke-wisp"></div>
+            <div class="smoke-wisp"></div>
+          </div>
+          <div class="petal-layer" id="aartiPetalLayer" aria-hidden="true"></div>
+
+          <!-- Hanging Temple Bell in Aarti -->
+          <div style="display:flex; justify-content:center; margin-bottom: 6px; position: relative; z-index: 4;">
+            <div class="bell-chain" id="aartiBellVisual" aria-hidden="true">
+              <svg width="40" height="58" viewBox="0 0 48 64" fill="none">
+                <line x1="24" y1="0" x2="24" y2="18" stroke="#D6AD60" stroke-width="2"/>
+                <path d="M12 46 C12 28, 17 20, 24 20 C31 20, 36 28, 36 46 L41 52 H7 Z" fill="#C99645" stroke="#E8CA8B" stroke-width="1.2"/>
+                <circle cx="24" cy="55" r="3.5" fill="#FFB45B"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="aarti-deity-backdrop">
+            <img src="/assets/aistudio/download__5__bdd33f6b.jpg" alt="সন্ধ্যা আরতিতে মা কালীর চরণে প্রার্থনা" loading="lazy" />
+          </div>
+
+          <div class="aarti-lamp-orbit">
+            <div class="panchapradip-mover">
+              <svg width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="পঞ্চপ্রদীপ আরতি পাত্র">
+                <!-- Flames -->
+                <g class="aarti-flames">
+                  <ellipse cx="42" cy="54" rx="6" ry="12" fill="#FFB45B"/>
+                  <ellipse cx="60" cy="44" rx="6" ry="13" fill="#FFD166"/>
+                  <ellipse cx="80" cy="36" rx="7" ry="15" fill="#FFF3C4"/>
+                  <ellipse cx="100" cy="44" rx="6" ry="13" fill="#FFD166"/>
+                  <ellipse cx="118" cy="54" rx="6" ry="12" fill="#FFB45B"/>
+                </g>
+                <!-- Brass Panchapradip Stand -->
+                <path d="M32 66 Q80 92 128 66 L116 80 Q80 98 44 80 Z" fill="#C99645" stroke="#F0D290" stroke-width="1.3"/>
+                <rect x="74" y="84" width="12" height="36" rx="3" fill="#A6762D"/>
+                <path d="M48 128 H112 L102 140 H58 Z" fill="#C99645" stroke="#F0D290" stroke-width="1.2"/>
+                <path d="M126 74 C146 76, 150 94, 134 98 L86 98" fill="none" stroke="#D6AD60" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Multiple Diya Flames at Sanctum Base -->
+          <div class="hero-diyas-row" style="margin: 4px auto 18px;" aria-hidden="true">
+            <div class="mini-diya"><div class="diya-flame"></div><div class="diya-bowl"></div></div>
+            <div class="mini-diya"><div class="diya-flame" style="animation-delay:-0.5s;"></div><div class="diya-bowl"></div></div>
+            <div class="mini-diya"><div class="diya-flame" style="animation-delay:-1.0s;"></div><div class="diya-bowl"></div></div>
+            <div class="mini-diya"><div class="diya-flame" style="animation-delay:-0.3s;"></div><div class="diya-bowl"></div></div>
+          </div>
+
+          <p id="aartiStatusText" style="position: relative; z-index: 4; color: var(--gold-soft); font-family: var(--font-serif-bn); font-size: 1.15rem;">
+            আরতি আরম্ভ করতে নিচের বোতামে ক্লিক করুন।
+          </p>
+
+          <div class="aarti-controls">
+            <button type="button" class="btn-primary" id="toggleAartiBtn">সন্ধ্যা আরতি শুরু করুন</button>
+            <button type="button" class="btn-secondary" id="aartiSoundBtn">ঘণ্টা ও শঙ্খধ্বনি: বন্ধ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         ABOUT & BENGALI CULTURAL DETAILS
+         ======================== -->
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-kicker">মায়ের আশ্রয় পরিচিতি</span>
+          <h2 id="about-heading" class="section-title">বাংলার শাক্ত ঐতিহ্য ও ভক্তি-সংস্কৃতি</h2>
+        </header>
+
+        <div class="culture-grid">
+          <article class="about-card">
+            <h3>বাংলার কালী-উপাসনা ও শ্যামাসঙ্গীত</h3>
+            <p>বাংলার আধ্যাত্মিক জীবনে মা কালী এবং মা তারা শুধু শক্তির আধার নন, তিনি স্নেহময়ী জননী। সাধক রামপ্রসাদ সেন, কমলাকান্ত ভট্টাচার্য, শ্রীশ্রীরামকৃষ্ণ পরমহংসদেব এবং সাধক বামাখ্যাপার সাধনায় বাংলার শাক্তভক্তি এক অনন্য মানবিক ও মধুর রূপ লাভ করেছে।</p>
+            <p>সন্ধ্যার আরতি, ঢাকের বাদ্য, শঙ্খধ্বনি, ধুনুচির ধোঁয়া এবং লাল জবা ফুলের অঞ্জলি বাংলার মন্দির-ঐতিহ্যের অবিচ্ছেদ্য অঙ্গ। "মায়ের আশ্রয়" সেই চিরন্তন ভক্তি, সুর ও মন্দির-সংস্কৃতিকে একত্রিত করার একটি শ্রদ্ধাশীল প্রয়াস।</p>
+          </article>
+
+          <div class="traditions-list" aria-label="বাংলার পূজা ও ভক্তি ঐতিহ্যের উপাদান">
+            <div class="tradition-item">
+              <strong>লাল জবা ফুল</strong>
+              <span>মায়ের চরণের প্রিয় অর্ঘ্য ও ভক্তির প্রতীক।</span>
+            </div>
+            <div class="tradition-item">
+              <strong>শঙ্খধ্বনি</strong>
+              <span>শুভ আরম্ভ ও সন্ধ্যারতির মঙ্গল ধ্বনি।</span>
+            </div>
+            <div class="tradition-item">
+              <strong>ঢাকের শব্দ</strong>
+              <span>বাংলার পূজামণ্ডপ ও উৎসবের প্রাণস্পন্দন।</span>
+            </div>
+            <div class="tradition-item">
+              <strong>ধূপ ও দীপ</strong>
+              <span>সন্ধ্যা আরতিতে ধুনুচি ও প্রদীপের পবিত্র আলো।</span>
+            </div>
+            <div class="tradition-item">
+              <strong>পুষ্পাঞ্জলি</strong>
+              <span>ভক্তিভরে মায়ের চরণে ফুল নিবেদনের রীতি।</span>
+            </div>
+            <div class="tradition-item">
+              <strong>মায়ের প্রসাদ</strong>
+              <span>পূজান্তে সকলের মাঝে বিতরণ করা মায়ের আশীর্বাদ।</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================
+       FOOTER
+       ======================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">মায়ের আশ্রয়</div>
+          <p class="footer-tagline">মায়ের চরণে সকল ভক্তির অর্ঘ্য।</p>
+          <p style="font-size: 0.86rem; color: var(--ivory-muted);">যেখানে ভক্তি, সুর আর মায়ের আশীর্বাদ একসাথে মিশে যায়।</p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">দ্রুত সংযোগ · Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="#hero">নীড় · Home</a></li>
+            <li><a href="#forms">মায়ের রূপ · Forms of Maa</a></li>
+            <li><a href="#puja">পুষ্পাঞ্জলি · Virtual Puja</a></li>
+            <li><a href="#aarti">সন্ধ্যা আরতি · Evening Aarti</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">সুরের আসর · Music</h3>
+          <ul class="footer-links">
+            <li><button type="button" onclick="window.selectMusicCategory('shyama')">শ্যামাসঙ্গীত (Shyama Sangeet)</button></li>
+            <li><button type="button" onclick="window.selectMusicCategory('ramprasadi')">রামপ্রসাদী গান (Ramprasadi)</button></li>
+            <li><button type="button" onclick="window.selectMusicCategory('tara')">তারা মায়ের গান (Tara Maa)</button></li>
+            <li><button type="button" onclick="window.selectMusicCategory('devotional')">বাংলা ভক্তিগীতি (Devotional)</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">তীর্থস্থান · Temples</h3>
+          <ul class="footer-links">
+            <li><a href="#temples" onclick="window.selectTempleById('kalighat')">কালীঘাট মন্দির · Kalighat</a></li>
+            <li><a href="#temples" onclick="window.selectTempleById('dakshineswar')">দক্ষিণেশ্বর · Dakshineswar</a></li>
+            <li><a href="#temples" onclick="window.selectTempleById('tarapith')">তারাপীঠ · Tarapith</a></li>
+            <li><a href="#temples" onclick="window.selectTempleById('adyapeath')">আদ্যাপীঠ · Adyapeath</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© ২০২৬ মায়ের আশ্রয় (Maa'r Ashroy) · বাংলার ভক্তি ও সংস্কৃতির শ্রদ্ধাঞ্জলি।</span>
+        <span class="footer-chant">জয় মা কালী | জয় তারা মা</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================
+       TEMPLE DETAIL MODAL
+       ======================== -->
+  <div class="modal-backdrop" id="templeModal" role="dialog" aria-modal="true" aria-labelledby="modalTempleTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeTempleModal" aria-label="বন্ধ করুন">✕</button>
+      <div id="templeModalContent"></div>
+    </div>
+  </div>
+
+  <!-- ========================
+       YOUTUBE IFRAME PLAYER HOST & PERSISTENT MUSIC BAR
+       ======================== -->
+  <div class="yt-hidden-host" id="ytPlayerHost">
+    <div id="ytPlayerMount"></div>
+  </div>
+
+  <aside class="music-player-dock" aria-label="শ্যামাসঙ্গীত ও ভক্তিগীতি প্লেয়ার">
+    <div class="player-progress-wrap">
+      <span class="player-time tabular-nums" id="playerCurrentTime">0:00</span>
+      <input type="range" min="0" max="100" value="0" class="player-seek" id="playerSeekBar" aria-label="গানের সময় নিয়ন্ত্রণ" />
+      <span class="player-time tabular-nums" id="playerDuration">0:00</span>
+    </div>
+
+    <div class="player-main-row">
+      <div class="player-track-info">
+        <div class="player-emblem" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+          </svg>
+        </div>
+        <div class="player-meta">
+          <div class="player-title" id="playerSongTitle">শ্যামাসঙ্গীত — মায়ের গানের আসর</div>
+          <div class="player-sub" id="playerArtistAlbum">বাংলার শাক্তগীতি · প্লে বোতামে ক্লিক করে শুনুন</div>
+        </div>
+      </div>
+
+      <div class="player-controls">
+        <button type="button" class="player-btn" id="playerPrevBtn" aria-label="আগের গান">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+        <button type="button" class="player-btn player-btn-play" id="playerPlayPauseBtn" aria-label="চালান বা থামান">
+          <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="pauseIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+        <button type="button" class="player-btn" id="playerNextBtn" aria-label="পরের গান">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
+      </div>
+
+      <div class="player-right-tools">
+        <div class="volume-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D6AD60" stroke-width="1.8" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+          <input type="range" min="0" max="100" value="75" class="volume-slider" id="playerVolumeSlider" aria-label="ভলিউম" />
+        </div>
+        <button type="button" class="playlist-toggle-btn" id="playlistToggleBtn" aria-expanded="false">তালিকা · Playlist</button>
+      </div>
+    </div>
+
+    <div class="player-status-notice" id="playerNotice">
+      <span id="playerNoticeText"></span>
+      <a id="playerFallbackLink" href="#" target="_blank" rel="noopener noreferrer" style="color: var(--gold-soft); text-decoration: underline;">YouTube-এ শুনুন</a>
+    </div>
+
+    <div class="playlist-drawer" id="playlistDrawer">
+      <div class="playlist-items" id="drawerPlaylistItems"></div>
+      <div style="font-size: 0.78rem; color: var(--ivory-muted);">
+        <p style="margin-bottom: 6px; color: var(--gold-soft);">YouTube প্লেয়ার সংযুক্তি</p>
+        <p>যেকোনো বিভাগ নির্বাচন করে প্লে করুন। ভিডিও দেখা বা বন্ধ করতে ডানদিকের ভিডিও প্রিভিউ টগল ব্যবহার করুন।</p>
+        <button type="button" id="toggleVideoPreviewBtn" style="margin-top:8px; padding:5px 10px; border:1px solid var(--hairline); border-radius:6px; color:var(--gold-soft);">ভিডিও দেখান / লুকান</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================
+       APPLICATION SCRIPT
+       ======================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================
+         1. CONFIGURABLE YOUTUBE PLAYLISTS & URL PARSER
+         ====================================================== */
+      const PLAYLIST_SOURCES = {
+        SHYAMA_SANGEET_PLAYLIST_ID: 'https://youtu.be/GjDTodqqpgU?si=MgDWGJTqAsC53pSX',
+        RAMPRASADI_PLAYLIST_ID: 'https://youtu.be/WglOjvthWPs?si=206btFvh0IzZ_r6a',
+        KAMALAKANTA_PLAYLIST_ID: 'https://youtu.be/TrpRDO9dwx4', // Optional playlist/video ID placeholder
+        TARA_MAA_PLAYLIST_ID: 'https://youtu.be/GDLnaQag524?si=3MDA38FA8q4c1Dzz',
+        KALI_BHAJANS_PLAYLIST_ID: 'https://youtu.be/GjDTodqqpgU?si=MgDWGJTqAsC53pSX',
+        AGAMANI_BIJOYA_PLAYLIST_ID: 'https://youtu.be/h0GYZmA_9JI', // Optional playlist/video ID placeholder
+        BENGALI_DEVOTIONAL_PLAYLIST_ID: 'https://www.youtube.com/live/m5VT1mPIUhQ?si=nr6OUWMWnlYpOqBB'
+      };
+
+      function parseYouTubeSource(input) {
+        if (!input || typeof input !== 'string') return { type: 'missing', id: null, url: null };
+        const trimmed = input.trim();
+        if (!trimmed) return { type: 'missing', id: null, url: null };
+
+        // Direct playlist ID
+        if (/^(PL|UU|OL|RD)[A-Za-z0-9_-]+$/.test(trimmed)) {
+          return { type: 'playlist', id: trimmed, url: 'https://www.youtube.com/playlist?list=' + trimmed };
+        }
+        // Direct 11-char video ID
+        if (/^[A-Za-z0-9_-]{11}$/.test(trimmed)) {
+          return { type: 'video', id: trimmed, url: 'https://youtu.be/' + trimmed };
+        }
+
+        try {
+          const url = new URL(trimmed);
+          const listParam = url.searchParams.get('list');
+          if (listParam) {
+            return { type: 'playlist', id: listParam, url: trimmed };
+          }
+          if (url.hostname.includes('youtu.be')) {
+            const vid = url.pathname.replace(/^\//, '').split('/')[0];
+            if (vid) return { type: 'video', id: vid, url: trimmed };
+          }
+          if (url.pathname.startsWith('/live/')) {
+            const vid = url.pathname.replace('/live/', '').split('/')[0];
+            if (vid) return { type: 'video', id: vid, url: trimmed };
+          }
+          const vParam = url.searchParams.get('v');
+          if (vParam) return { type: 'video', id: vParam, url: trimmed };
+        } catch (e) {
+          return { type: 'missing', id: null, url: null };
+        }
+        return { type: 'missing', id: null, url: null };
+      }
+
+      const MUSIC_CATEGORIES = [
+        {
+          key: 'shyama',
+          bn: 'শ্যামাসঙ্গীত',
+          en: 'Shyama Sangeet',
+          artist: 'বাংলার ঐতিহ্যবাহী শ্যামাসঙ্গীত সংগ্রহ',
+          desc: 'মা কালীকে নিবেদিত ভক্তি ও মাতৃপ্রেমের চিরন্তন বাংলা সঙ্গীত।',
+          source: PLAYLIST_SOURCES.SHYAMA_SANGEET_PLAYLIST_ID
+        },
+        {
+          key: 'ramprasadi',
+          bn: 'রামপ্রসাদী গান',
+          en: 'Ramprasadi',
+          artist: 'সাধক রামপ্রসাদ সেনের পদাবলি ধারা',
+          desc: 'হালিশহরের সাধক রামপ্রসাদ সেনের সহজ-সরল ও গভীর আধ্যাত্মিক সুর।',
+          source: PLAYLIST_SOURCES.RAMPRASADI_PLAYLIST_ID
+        },
+        {
+          key: 'kamalakanta',
+          bn: 'কমলাকান্তের গান',
+          en: 'Kamalakanta',
+          artist: 'সাধক কমলাকান্ত ভট্টাচার্য ধারা',
+          desc: 'বর্ধমানের সাধক কবি কমলাকান্তের ভক্তিগীতি — প্লেলিস্ট কনফিগারেশন সাপেক্ষ।',
+          source: PLAYLIST_SOURCES.KAMALAKANTA_PLAYLIST_ID,
+          fallbackKey: 'shyama'
+        },
+        {
+          key: 'tara',
+          bn: 'তারা মায়ের গান',
+          en: 'Tara Maa Songs',
+          artist: 'তারাপীঠ ও তারা মায়ের ভক্তিমূলক সঙ্গীত',
+          desc: 'জয় তারা — করুণাময়ী তারা মায়ের চরণে নিবেদিত ভক্তিসঙ্গীত।',
+          source: PLAYLIST_SOURCES.TARA_MAA_PLAYLIST_ID
+        },
+        {
+          key: 'bhajans',
+          bn: 'কালী মায়ের ভক্তিগীতি',
+          en: 'Kali Maa Bhajans',
+          artist: 'বাংলার কালী-ভক্তিমূলক গীতিমালা',
+          desc: 'শক্তি ও অভয়ের আরাধনায় ভক্তিমূলক বাংলা কীর্তন ও গান।',
+          source: PLAYLIST_SOURCES.KALI_BHAJANS_PLAYLIST_ID
+        },
+        {
+          key: 'agamani',
+          bn: 'আগমনী ও বিজয়া',
+          en: 'Agamani & Bijoya',
+          artist: 'বাংলার শারদীয়া ও শাক্ত আগমনী ধারা',
+          desc: 'উমা ও জগত্মাতার আগমনী সুর — প্লেলিস্ট কনফিগারেশন সাপেক্ষ।',
+          source: PLAYLIST_SOURCES.AGAMANI_BIJOYA_PLAYLIST_ID,
+          fallbackKey: 'devotional'
+        },
+        {
+          key: 'devotional',
+          bn: 'বাংলা ভক্তিগীতি',
+          en: 'Bengali Devotional Classics',
+          artist: 'বাংলা ভক্তিসঙ্গীত ধারা (লাইভ ও ক্লাসিক)',
+          desc: 'বাংলার চিরায়ত ভক্তিসঙ্গীত ও আধ্যাত্মিক সুরের আসর।',
+          source: PLAYLIST_SOURCES.BENGALI_DEVOTIONAL_PLAYLIST_ID
+        }
+      ];
+
+      /* ======================================================
+         2. SEVEN SACRED FORMS OF MAA
+         ====================================================== */
+      const MAA_FORMS = [
+        {
+          id: 'dakshina',
+          bn: 'দক্ষিণা কালী',
+          en: 'Dakshina Kali',
+          tradition: 'দক্ষিণাম্নায় শাক্ত উপাসনা',
+          desc: 'বাংলার সর্বাধিক পূজিতা ও স্নেহময়ী রূপ। চতুর্ভুজা মা দক্ষিণ হাত দুটিতে অভয় ও বরদা মুদ্রায় ভক্তকে আশ্রয় ও আশীর্বাদ প্রদান করেন। গৃহস্থ ও মন্দির—উভয় স্থানেই তিনি জগজ্জননী রূপে পূজিতা।',
+          temples: 'কালীঘাট কালী মন্দির ও দক্ষিণেশ্বর ভবতারিণী মন্দির (কলকাতা)',
+          templeId: 'dakshineswar',
+          musicKey: 'shyama',
+          accent: '#8E151B',
+          motif: 'lotus-abhaya',
+          image: '/assets/aistudio/Dakshina_Kali_Temple_Shrine__1__423c5ef4.png'
+        },
+        {
+          id: 'tara',
+          bn: 'তারা মা',
+          en: 'Maa Tara',
+          tradition: 'দশমহাবিদ্যা ও তারাপীঠ ঐতিহ্য',
+          desc: 'সংসারের সকল দুঃখ-কষ্ট থেকে উদ্ধারকারিণী করুণাময়ী জননী। সাধক বামাখ্যাপার ভক্তিতে তারাপীঠ মহাশ্মশান ও মন্দির প্রাঙ্গণ সারা বাংলার ভক্তদের প্রাণকেন্দ্র হয়ে উঠেছে।',
+          temples: 'তারাপীঠ মন্দির (বীরভূম)',
+          templeId: 'tarapith',
+          musicKey: 'tara',
+          accent: '#183462',
+          motif: 'neel-padma',
+          image: '/assets/aistudio/maa_tara_6907d039.jpg'
+        },
+        {
+          id: 'adya',
+          bn: 'আদ্যা মা',
+          en: 'Adya Maa',
+          tradition: 'আদ্যাস্তোত্র ও দক্ষিণেশ্বর আদ্যাপীঠ ঐতিহ্য',
+          desc: 'সৃষ্টির আদিমূলা পরাশক্তি আদ্যা মা। ১৯১৫ সালে অন্নদা ঠাকুরের দিব্য দর্শন ও আদ্যাপীঠ প্রতিষ্ঠার মধ্য দিয়ে বাংলার ঘরে ঘরে আদ্যা স্তোত্র ও আদ্যা মায়ের পূজা সুপরিচিত হয়।',
+          temples: 'দক্ষিণেশ্বর আদ্যাপীঠ মন্দির (উত্তর ২৪ পরগনা)',
+          templeId: 'adyapeath',
+          musicKey: 'devotional',
+          accent: '#B52A22',
+          motif: 'adya-yantra',
+          image: '/assets/aistudio/ma_adya_kali_26bf8ed7.jpg'
+        },
+        {
+          id: 'smashan',
+          bn: 'শ্মশান কালী',
+          en: 'Smashan Kali',
+          tradition: 'তন্ত্র ও শ্মশান-সাধনা',
+          desc: 'বৈরাগ্য, সত্য এবং অহংকার বিনাশের প্রতীক। জীবনের অন্তিম সত্যের মাঝেও যিনি সাধককে নির্ভয় আশ্রয় দেন, শ্মশান-প্রাঙ্গণে সেই মহাশক্তির আরাধনা হয়।',
+          temples: 'বাংলার প্রাচীন শাক্তপীঠ ও ঐতিহ্যবাহী শ্মশান-মন্দিরসমূহ',
+          templeId: 'tarapith',
+          musicKey: 'ramprasadi',
+          accent: '#2B1B2E',
+          motif: 'sacred-flame',
+          image: '/assets/aistudio/Smashan_Kali_in_a_Smoky_Shrine_40ad149c.png'
+        },
+        {
+          id: 'raksha',
+          bn: 'রক্ষাকালী',
+          en: 'Raksha Kali',
+          tradition: 'লোকায়ত ও গ্রামবাংলার রক্ষামূলক উপাসনা',
+          desc: 'বিপদ, মহামারি বা প্রাকৃতিক দুর্যোগ থেকে জনপদ ও পরিবারকে রক্ষা করার প্রার্থনায় বাংলার গ্রাম ও শহরে রক্ষাকালীর পূজা অনুষ্ঠিত হয়। তিনি সর্বদা ভক্তের রক্ষাকবচ।',
+          temples: 'বাংলার বিভিন্ন বারোয়ারি ও প্রাচীন রক্ষাকালী মন্দির',
+          templeId: 'kalighat',
+          musicKey: 'bhajans',
+          accent: '#7E1A1E',
+          motif: 'shield-lotus',
+          image: '/assets/aistudio/Raksha_Kali_Shrine_with_Glowing_Diyas_7e0aa6fd.png'
+        },
+        {
+          id: 'phalaharini',
+          bn: 'ফলহারিণী কালী',
+          en: 'Phalaharini Kali',
+          tradition: 'জ্যৈষ্ঠ অমাবস্যা পূজা ঐতিহ্য',
+          desc: 'জ্যৈষ্ঠ মাসের অমাবস্যায় ভক্তের কর্মফল হরণ করে মোক্ষ ও শান্তি প্রদানকারিণী রূপে ফলহারিণী কালীর পূজা হয়। ১৮৭৩ সালে এই তিথিতেই দক্ষিণেশ্বরে শ্রীশ্রীরামকৃষ্ণ মা সারদাকে ষোড়শী রূপে পূজা করেছিলেন।',
+          temples: 'দক্ষিণেশ্বর কালী মন্দির ও বেলুড়/রামকৃষ্ণ মঠ ঐতিহ্য',
+          templeId: 'dakshineswar',
+          musicKey: 'shyama',
+          accent: '#9B2226',
+          motif: 'fruit-offering',
+          image: '/assets/aistudio/falharini_phalharini_kali_ae517e10.jpg'
+        },
+        {
+          id: 'siddheshwari',
+          bn: 'সিদ্ধেশ্বরী কালী',
+          en: 'Siddheshwari Kali',
+          tradition: 'সিদ্ধপীঠ ও কলকাতার প্রাচীন কালীবাড়ি ঐতিহ্য',
+          desc: 'ভক্তের অন্তরের শুদ্ধ সাধনা ও সিদ্ধি প্রদানকারিণী মা। কলকাতার ঠনঠনিয়া কালীবাড়ি ও ফিরিঙ্গি কালীবাড়ি সহ বাংলার বহু প্রাচীন মন্দিরে মা সিদ্ধেশ্বরী কালী রূপে নিত্যপূজিতা।',
+          temples: 'ঠনঠনিয়া কালীবাড়ি ও ফিরিঙ্গি কালীবাড়ি (কলকাতা)',
+          templeId: 'thanthania',
+          musicKey: 'ramprasadi',
+          accent: '#5E1624',
+          motif: 'crescent-crown',
+          image: '/assets/aistudio/siddhesari_kali_c37e9de6.png'
+        }
+      ];
+
+      /* ======================================================
+         3. EIGHT FAMOUS TEMPLES OF WEST BENGAL (HISTORICALLY ACCURATE)
+         ====================================================== */
+      const TEMPLES = [
+        {
+          id: 'kalighat',
+          bn: 'কালীঘাট কালী মন্দির',
+          en: 'Kalighat Kali Temple',
+          location: 'কালীঘাট, কলকাতা (আদি গঙ্গার তীরে)',
+          form: 'মা দক্ষিণা কালী',
+          arch: 'আটচালা স্থাপত্য (Atchala)',
+          mapX: 244,
+          mapY: 382,
+          history: '৫১ শক্তিপীঠের অন্যতম প্রধান তীর্থস্থান। বর্তমান আটচালা শৈলীর মন্দিরটি ১৮০৯ সালে বড়িশার সাবর্ণ রায়চৌধুরী পরিবারের পৃষ্ঠপোষকতায় নির্মিত হয়।',
+          significance: 'জনশ্রুতি ও পীঠনির্ণয় তন্ত্র অনুসারে এখানে সতীর ডান পায়ের চারটি আঙুল পতিত হয়েছিল। শতাব্দীর পর শতাব্দী ধরে কলকাতা ও সমগ্র বাংলার ভক্তদের কাছে এটি অন্যতম পবিত্র তীর্থ।',
+          details: 'কালীঘাট মন্দিরের গর্ভগৃহে কষ্টিপাথরের মূর্তি তিনটি স্বর্ণনেত্র ও স্বর্ণজিহ্বা দ্বারা সজ্জিত। স্নানযাত্রা, দুর্গাপূজা ও কালীপূজায় এখানে বিশেষ ভক্তসমাগম হয়।'
+        },
+        {
+          id: 'dakshineswar',
+          bn: 'দক্ষিণেশ্বর কালী মন্দির',
+          en: 'Dakshineswar Kali Temple',
+          location: 'দক্ষিণেশ্বর, উত্তর কলকাতা (হুগলি নদীর পূর্ব তীর)',
+          form: 'মা ভবতারিণী (দক্ষিণা কালী)',
+          arch: 'নবরত্ন স্থাপত্য (Navaratna)',
+          mapX: 246,
+          mapY: 360,
+          history: '১৮৫৫ সালে জানবাজারের রানি রাসমণি এই সুবৃহৎ নবরত্ন মন্দিরটি প্রতিষ্ঠা করেন। ৩১ মে ১৮৫৫ তারিখে স্নানযাত্রার দিন মায়ের প্রাণপ্রতিষ্ঠা হয়।',
+          significance: 'শ্রীশ্রীরামকৃষ্ণ পরমহংসদেবের সাধনভূমি হিসেবে বিশ্ববিখ্যাত। মন্দির চত্বরে দ্বাদশ শিবমন্দির, রাধাকান্ত মন্দির এবং পঞ্চবটী অবস্থিত।',
+          details: 'নয়টি চূড়াবিশিষ্ট (নবরত্ন) বঙ্গীয় স্থাপত্যে নির্মিত মূল মন্দিরটি প্রায় ১০০ ফুট উঁচু। হুগলি নদীর তীরে সন্ধ্যারতির দৃশ্য অত্যন্ত মনোরম।'
+        },
+        {
+          id: 'tarapith',
+          bn: 'তারাপীঠ মন্দির',
+          en: 'Tarapith Temple',
+          location: 'রামপুরহাট, বীরভূম (দ্বারকা নদীর তীরে)',
+          form: 'মা তারা',
+          arch: 'বাংলার চালা ও শিখর মিশ্র স্থাপত্য',
+          mapX: 162,
+          mapY: 222,
+          history: 'বীরভূম জেলার দ্বারকা নদীর তীরে অবস্থিত প্রাচীন তন্ত্রপীঠ। অষ্টাদশ-ঊনবিংশ শতাব্দীতে জয়া ব্রহ্মচারী ও পরবর্তীকালে নাটোরের মহারাজের সহায়তায় বর্তমান মন্দির নির্মিত হয়।',
+          significance: 'সাধক বামাখ্যাপার (বামাক্ষ্যাপা) সাধনক্ষেত্র হিসেবে খ্যাত। তারাপীঠ মহাশ্মশান ও দ্বারকা নদীর পুণ্যস্নান তীর্থযাত্রীদের কাছে গভীর শ্রদ্ধার।',
+          details: 'গর্ভগৃহে একটি রৌপ্য-সজ্জিত আবরণমূর্তি এবং তার অভ্যন্তরে মা তারার মূল শিলাময় মূর্তি অবস্থিত। ভক্তরা মাকে লাল জবা ও ভোগ নিবেদন করেন।'
+        },
+        {
+          id: 'adyapeath',
+          bn: 'আদ্যাপীঠ মন্দির',
+          en: 'Adyapeath Temple',
+          location: 'দক্ষিণেশ্বর, উত্তর ২৪ পরগনা',
+          form: 'আদ্যা মা',
+          arch: 'ত্রিতল শ্বেতপাথরের মন্দির',
+          mapX: 256,
+          mapY: 348,
+          history: 'শ্রীশ্রী অন্নদা ঠাকুর কর্তৃক প্রতিষ্ঠিত আদ্যাপীঠ আধ্যাত্মিক ঐতিহ্য ১৯১৫ সালে তাঁর দিব্য আদেশলাভের পর সূচিত হয়; বর্তমান ত্রিতল মন্দিরটি ১৯৬৭ সালে প্রতিষ্ঠিত।',
+          significance: 'এখানে নিচতলায় শ্রীশ্রীরামকৃষ্ণ, মধ্যতলায় আদ্যা মা এবং উপরের তলায় রাধাকৃষ্ণ পূজিত হন — যা সমন্বয়ী ভক্তিবাদের প্রতীক।',
+          details: 'দক্ষিণেশ্বর মন্দিরের অদূরে অবস্থিত শান্ত ও সুশৃঙ্খল এই মন্দিরে প্রতিদিন নিয়ম করে আদ্যা স্তোত্র পাঠ ও আরতি অনুষ্ঠিত হয়।'
+        },
+        {
+          id: 'kankalitala',
+          bn: 'কঙ্কালীতলা মন্দির',
+          en: 'Kankalitala Temple',
+          location: 'বোলপুর সংলগ্ন, বীরভূম (কোপাই নদীর তীরে)',
+          form: 'সতীপীঠ দেবী (দেবগর্ভা)',
+          arch: 'প্রাচীন বঙ্গীয় মন্দির ও পবিত্র কুণ্ড',
+          mapX: 174,
+          mapY: 266,
+          history: 'বীরভূমের শান্তিনিকেতনের নিকটবর্তী কোপাই নদীর তীরে অবস্থিত এক প্রসিদ্ধ সতীপীঠ।',
+          significance: '৫১ শক্তিপীঠের অন্যতম। তন্ত্রমতে এখানে দেবী সতীর কঙ্কাল বা কটিদেশ পতিত হয়েছিল বলে বিশ্বাস করা হয়। এখানকার পবিত্র কুণ্ড ও চিত্রপট-পূজা অনন্য।',
+          details: 'মন্দিরের অভ্যন্তরে কোনো পাথরের মূর্তি নয়, বরং দেবীর চিত্রপট ও পবিত্র ঘট পূজিত হয় এবং পার্শ্ববর্তী কুণ্ডের জল পবিত্র বলে মান্য করা হয়।'
+        },
+        {
+          id: 'kiriteswari',
+          bn: 'কিরীটেশ্বরী মন্দির',
+          en: 'Kiriteswari Temple',
+          location: 'কিরীটকোনা (লালবাগ সংলগ্ন), মুর্শিদাবাদ',
+          form: 'দেবী বিমলা / কিরীটেশ্বরী',
+          arch: 'টেরাকোটা অলংকৃত প্রাচীন বঙ্গীয় মন্দির',
+          mapX: 212,
+          mapY: 185,
+          history: 'মুর্শিদাবাদ জেলার অন্যতম প্রাচীন তীর্থস্থান; ঊনবিংশ শতাব্দীতে মুর্শিদাবাদের জমিদারদের দ্বারা বর্তমান মন্দির পুনর্নির্মিত হয়েছিল।',
+          significance: '৫১ শক্তিপীঠের একটি হিসেবে মান্য; প্রচলিত বিশ্বাস অনুসারে এখানে দেবী সতীর মুকুট বা কিরীট পতিত হয়েছিল।',
+          details: 'বাংলার সূক্ষ্ম টেরাকোটা শিল্প ও নিরিবিলি গ্রামীণ পরিবেশে ঘেরা এই মন্দির হিন্দু-মুসলিম নির্বিশেষে বহু ঐতিহাসিক ও ভক্তের শ্রদ্ধার স্থান।'
+        },
+        {
+          id: 'thanthania',
+          bn: 'ঠনঠনিয়া কালীবাড়ি',
+          en: 'Thanthania Kalibari',
+          location: 'বিধান সরণি, উত্তর কলকাতা',
+          form: 'মা সিদ্ধেশ্বরী কালী',
+          arch: 'প্রাচীন বঙ্গীয় চূড়া মন্দির',
+          mapX: 235,
+          mapY: 396,
+          history: '১৮০৩ খ্রিস্টাব্দে শঙ্কর ঘোষ কর্তৃক প্রতিষ্ঠিত হয়; তারও আগে ১৭০৩ সালে উদয়নারায়ণ ব্রহ্মচারী এখানে মাটির কালীমূর্তি স্থাপন করেছিলেন বলে উল্লেখ মেলে।',
+          significance: 'উত্তর কলকাতার অন্যতম প্রাচীন সিদ্ধেশ্বরী কালীমন্দির। শোনা যায়, শ্রীশ্রীরামকৃষ্ণ ও বহু সাধক এই মন্দিরে এসে ভজন-কীর্তন করতেন।',
+          details: 'একসময় মন্দিরের ঘণ্টা "ঠনঠন" করে বাজার আওয়াজ থেকেই এই অঞ্চলের নাম "ঠনঠনিয়া" হয়েছে বলে কলকাতার ইতিহাসে উল্লেখ রয়েছে।'
+        },
+        {
+          id: 'firinghi',
+          bn: 'ফিরিঙ্গি কালীবাড়ি',
+          en: 'Firinghi Kalibari',
+          location: 'বৌবাজার (বিপিন বিহারী গাঙ্গুলী স্ট্রিট), কলকাতা',
+          form: 'মা সিদ্ধেশ্বরী কালী',
+          arch: 'ঐতিহ্যবাহী নগর-মন্দির',
+          mapX: 254,
+          mapY: 408,
+          history: 'ঊনবিংশ শতাব্দীর প্রসিদ্ধ কবিয়াল অ্যান্টনি ফিরিঙ্গির (হেন্সম্যান অ্যান্টনি) ভক্তি ও নামের সঙ্গে এই মন্দিরের ইতিহাস গভীরভাবে যুক্ত।',
+          significance: 'শাক্ত কবিগানের ধারার সঙ্গে যুক্ত এই মন্দিরটি কলকাতার অসাম্প্রদায়িক ভক্তিসংস্কৃতি ও কালীভক্তির এক উজ্জ্বল ঐতিহাসিক নিদর্শন।',
+          details: 'মন্দিরের ফলকে আজও এর ঐতিহাসিক পরিচয় রক্ষিত রয়েছে এবং প্রতিদিন এখানে নিত্যপূজা ও সন্ধ্যারতি অনুষ্ঠিত হয়।'
+        }
+      ];
+
+      /* ======================================================
+         4. ROTATING DEVOTIONAL QUOTES
+         ====================================================== */
+      const QUOTES = [
+        '“মা ডাকলে মা কখনো ফিরিয়ে দেন না।”',
+        '“মায়ের চরণেই সকল শান্তি।”',
+        '“যেখানে বিশ্বাস, সেখানেই মায়ের আশীর্বাদ।”',
+        '“জয় তারা, জয় কালী।”',
+        '“মা আছেন বলেই পৃথিবী এত সুন্দর।”'
+      ];
+      let quoteIdx = 0;
+      const quoteEl = document.getElementById('rotatingQuote');
+      setInterval(() => {
+        if (!quoteEl) return;
+        quoteEl.classList.add('fading');
+        setTimeout(() => {
+          quoteIdx = (quoteIdx + 1) % QUOTES.length;
+          quoteEl.textContent = QUOTES[quoteIdx];
+          quoteEl.classList.remove('fading');
+        }, 500);
+      }, 6000);
+
+      /* ======================================================
+         5. AUTHENTIC TEMPLE AUDIO ENGINE (REAL RECORDINGS, NO AUTOPLAY)
+            - Temple Bell (ঘণ্টা), Shankha (শঙ্খধ্বনি), Bengali Dhak (ঢাক)
+         ====================================================== */
+      const SACRED_AUDIO_SRC = {
+        bell: '/assets/aistudio/kalsstockmedia-log-soft-low-frequency-bell-sound-temple-asmr-309725_d4437b03.mp3',
+        shankha: '/assets/aistudio/shankh_d3b748df.mp3',
+        dhak: '/assets/aistudio/mythologychallengeryt-durga-puja-dhak-sound-125241_12bae489.mp3'
+      };
+
+      const activeBellAudios = new Set();
+      let activeShankhaAudio = null;
+      let dhakAudio = null;
+      let isDhakPlaying = false;
+
+      function stopAllBellAudios() {
+        activeBellAudios.forEach((aud) => {
+          try {
+            aud.pause();
+            aud.currentTime = 0;
+          } catch (e) {}
+        });
+        activeBellAudios.clear();
+      }
+
+      function playBellSound(options = {}) {
+        try {
+          // Keep at most 3 overlapping bell tails so repeated strikes ring naturally
+          if (activeBellAudios.size >= 3) {
+            const oldest = activeBellAudios.values().next().value;
+            if (oldest) {
+              try {
+                oldest.pause();
+                oldest.currentTime = 0;
+              } catch (e) {}
+              activeBellAudios.delete(oldest);
+            }
+          }
+          const aud = new Audio(SACRED_AUDIO_SRC.bell);
+          aud.volume = typeof options.volume === 'number' ? options.volume : 0.85;
+          if (options.variant === 'aarti') {
+            aud.playbackRate = 1.03;
+          }
+          activeBellAudios.add(aud);
+          const cleanup = () => activeBellAudios.delete(aud);
+          aud.addEventListener('ended', cleanup, { once: true });
+          aud.addEventListener('error', cleanup, { once: true });
+          const playPromise = aud.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(cleanup);
+          }
+        } catch (e) {}
+      }
+
+      function stopActiveShankha() {
+        if (activeShankhaAudio) {
+          try {
+            activeShankhaAudio.pause();
+            activeShankhaAudio.currentTime = 0;
+          } catch (e) {}
+          activeShankhaAudio = null;
+        }
+        const shankhaBtn = document.getElementById('shankhaBtn');
+        if (shankhaBtn) shankhaBtn.classList.remove('playing');
+      }
+
+      function playShankhaSound(options = {}) {
+        try {
+          stopActiveShankha();
+          const aud = new Audio(SACRED_AUDIO_SRC.shankha);
+          aud.volume = typeof options.volume === 'number' ? options.volume : 0.82;
+          activeShankhaAudio = aud;
+
+          const shankhaBtn = document.getElementById('shankhaBtn');
+          if (options.highlightHeroBtn && shankhaBtn) {
+            shankhaBtn.classList.add('playing');
+          }
+
+          const cleanup = () => {
+            if (activeShankhaAudio === aud) {
+              activeShankhaAudio = null;
+            }
+            if (shankhaBtn) shankhaBtn.classList.remove('playing');
+          };
+          aud.addEventListener('ended', cleanup, { once: true });
+          aud.addEventListener('error', cleanup, { once: true });
+
+          const playPromise = aud.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(cleanup);
+          }
+        } catch (e) {}
+      }
+
+      function toggleDhakBeat(btn) {
+        try {
+          if (!dhakAudio) {
+            dhakAudio = new Audio(SACRED_AUDIO_SRC.dhak);
+            dhakAudio.loop = true;
+            dhakAudio.volume = 0.85;
+            dhakAudio.addEventListener('ended', () => {
+              if (!dhakAudio.loop) {
+                isDhakPlaying = false;
+                btn.classList.remove('playing');
+              }
+            });
+          }
+
+          if (isDhakPlaying) {
+            dhakAudio.pause();
+            dhakAudio.currentTime = 0;
+            isDhakPlaying = false;
+            btn.classList.remove('playing');
+            return;
+          }
+
+          dhakAudio.currentTime = 0;
+          const playPromise = dhakAudio.play();
+          isDhakPlaying = true;
+          btn.classList.add('playing');
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {
+              isDhakPlaying = false;
+              btn.classList.remove('playing');
+            });
+          }
+        } catch (e) {}
+      }
+
+      /* ======================================================
+         6. HERO INTERACTIONS & CSS PETAL LAYER
+         ====================================================== */
+      const heroBellLeft = document.getElementById('heroBellLeft');
+      const heroBellRight = document.getElementById('heroBellRight');
+      [heroBellLeft, heroBellRight].forEach((bell, idx) => {
+        bell.addEventListener('click', () => {
+          bell.classList.remove('ringing');
+          void bell.offsetWidth;
+          bell.classList.add('ringing');
+          playBellSound({ variant: idx === 1 ? 'aarti' : 'sanctum', volume: 0.88 });
+        });
+      });
+
+      document.getElementById('shankhaBtn').addEventListener('click', function () {
+        if (activeShankhaAudio && !activeShankhaAudio.paused) {
+          stopActiveShankha();
+        } else {
+          playShankhaSound({ highlightHeroBtn: true, volume: 0.84 });
+        }
+      });
+
+      document.getElementById('dhakBtn').addEventListener('click', function () {
+        toggleDhakBeat(this);
+      });
+
+      // Lightweight floating hibiscus petals in hero
+      const petalLayer = document.getElementById('heroPetalLayer');
+      const petalCount = window.innerWidth < 768 ? 8 : 14;
+      for (let i = 0; i < petalCount; i++) {
+        const p = document.createElement('span');
+        p.className = 'css-petal';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.animationDuration = (9 + Math.random() * 7) + 's';
+        p.style.animationDelay = (-Math.random() * 12) + 's';
+        p.style.transform = 'scale(' + (0.65 + Math.random() * 0.65) + ')';
+        petalLayer.appendChild(p);
+      }
+
+      // Mobile Navigation Drawer
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = mobileDrawer.classList.toggle('open');
+        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+      mobileDrawer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileDrawer.classList.remove('open');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      /* ======================================================
+         7. THREE.JS SPIRITUAL ENVIRONMENT + 2D CANVAS FALLBACK
+         ====================================================== */
+      function initHeroAtmosphere() {
+        const container = document.getElementById('hero-canvas-container');
+        const fallbackCanvas = document.getElementById('hero-fallback-canvas');
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function startFallbackCanvas() {
+          if (!fallbackCanvas) return;
+          const ctx = fallbackCanvas.getContext('2d');
+          if (!ctx) return;
+          const resize = () => {
+            fallbackCanvas.width = fallbackCanvas.parentElement.clientWidth;
+            fallbackCanvas.height = fallbackCanvas.parentElement.clientHeight;
+          };
+          resize();
+          window.addEventListener('resize', resize);
+
+          const embers = Array.from({ length: 42 }, () => ({
+            x: Math.random(),
+            y: Math.random(),
+            r: 1 + Math.random() * 2.2,
+            vy: 0.0004 + Math.random() * 0.0008,
+            a: 0.2 + Math.random() * 0.65
+          }));
+
+          function draw() {
+            const w = fallbackCanvas.width;
+            const h = fallbackCanvas.height;
+            ctx.clearRect(0, 0, w, h);
+            embers.forEach((e) => {
+              if (!prefersReduced) {
+                e.y -= e.vy;
+                if (e.y < -0.05) { e.y = 1.05; e.x = Math.random(); }
+              }
+              ctx.beginPath();
+              ctx.arc(e.x * w, e.y * h, e.r, 0, Math.PI * 2);
+              ctx.fillStyle = 'rgba(255, 198, 112, ' + e.a + ')';
+              ctx.fill();
+            });
+            if (!prefersReduced) requestAnimationFrame(draw);
+          }
+          draw();
+        }
+
+        if (typeof THREE === 'undefined' || !container) {
+          startFallbackCanvas();
+          return;
+        }
+
+        try {
+          const width = container.clientWidth || window.innerWidth;
+          const height = container.clientHeight || window.innerHeight;
+          const scene = new THREE.Scene();
+          scene.fog = new THREE.FogExp2(0x140d0e, 0.032);
+
+          const camera = new THREE.PerspectiveCamera(52, width / height, 0.1, 100);
+          camera.position.set(0, 0.8, 14);
+
+          const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+          renderer.setSize(width, height);
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+          container.appendChild(renderer.domElement);
+
+          // Warm diya & temple ambient lighting
+          scene.add(new THREE.AmbientLight(0xffcf91, 0.55));
+          const diyaLight = new THREE.PointLight(0xffb45b, 2.2, 30);
+          diyaLight.position.set(0, -1, 5);
+          scene.add(diyaLight);
+
+          // Golden rising diya embers (Points)
+          const emberCount = window.innerWidth < 768 ? 110 : 210;
+          const emberPositions = new Float32Array(emberCount * 3);
+          const emberSpeeds = new Float32Array(emberCount);
+          for (let i = 0; i < emberCount; i++) {
+            emberPositions[i * 3] = (Math.random() - 0.5) * 24;
+            emberPositions[i * 3 + 1] = (Math.random() - 0.5) * 16;
+            emberPositions[i * 3 + 2] = (Math.random() - 0.5) * 12;
+            emberSpeeds[i] = 0.008 + Math.random() * 0.015;
+          }
+          const emberGeo = new THREE.BufferGeometry();
+          emberGeo.setAttribute('position', new THREE.BufferAttribute(emberPositions, 3));
+          const emberMat = new THREE.PointsMaterial({
+            color: 0xffc876,
+            size: 0.12,
+            transparent: true,
+            opacity: 0.82,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+          });
+          const embers = new THREE.Points(emberGeo, emberMat);
+          scene.add(embers);
+
+          // Subtle 3D temple pillars & golden halo ring in background depth
+          const haloGeo = new THREE.TorusGeometry(4.4, 0.03, 12, 72);
+          const haloMat = new THREE.MeshBasicMaterial({ color: 0xd6ad60, transparent: true, opacity: 0.25 });
+          const haloMesh = new THREE.Mesh(haloGeo, haloMat);
+          haloMesh.position.set(2.8, 0.2, -4);
+          scene.add(haloMesh);
+
+          // 3D floating red hibiscus petals
+          const petalShape = new THREE.Shape();
+          petalShape.moveTo(0, 0);
+          petalShape.bezierCurveTo(0.18, 0.16, 0.22, 0.42, 0, 0.55);
+          petalShape.bezierCurveTo(-0.22, 0.42, -0.18, 0.16, 0, 0);
+          const petalGeo = new THREE.ShapeGeometry(petalShape);
+          const petalMat = new THREE.MeshStandardMaterial({
+            color: 0xb52a22,
+            emissive: 0x3b0608,
+            roughness: 0.55,
+            side: THREE.DoubleSide
+          });
+          const petals3D = [];
+          const pCount = window.innerWidth < 768 ? 14 : 26;
+          for (let i = 0; i < pCount; i++) {
+            const mesh = new THREE.Mesh(petalGeo, petalMat);
+            mesh.position.set((Math.random() - 0.5) * 20, (Math.random() - 0.5) * 14, (Math.random() - 0.5) * 8);
+            mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+            mesh.userData = {
+              vy: 0.012 + Math.random() * 0.016,
+              sway: Math.random() * Math.PI * 2,
+              spin: (Math.random() - 0.5) * 0.02
+            };
+            scene.add(mesh);
+            petals3D.push(mesh);
+          }
+
+          let targetX = 0;
+          let targetY = 0;
+          window.addEventListener('pointermove', (ev) => {
+            targetX = ((ev.clientX / window.innerWidth) - 0.5) * 1.1;
+            targetY = ((ev.clientY / window.innerHeight) - 0.5) * -0.6;
+          }, { passive: true });
+
+          window.addEventListener('resize', () => {
+            const w = container.clientWidth || window.innerWidth;
+            const h = container.clientHeight || window.innerHeight;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+          });
+
+          const clock = new THREE.Clock();
+          function animate() {
+            const t = clock.getElapsedTime();
+            camera.position.x += (targetX - camera.position.x) * 0.03;
+            camera.position.y += (targetY + 0.8 - camera.position.y) * 0.03;
+            camera.lookAt(0, 0.2, 0);
+
+            if (!prefersReduced) {
+              const posAttr = emberGeo.attributes.position;
+              for (let i = 0; i < emberCount; i++) {
+                posAttr.array[i * 3 + 1] += emberSpeeds[i];
+                posAttr.array[i * 3] += Math.sin(t + i) * 0.003;
+                if (posAttr.array[i * 3 + 1] > 8.5) {
+                  posAttr.array[i * 3 + 1] = -8.5;
+                }
+              }
+              posAttr.needsUpdate = true;
+
+              petals3D.forEach((p) => {
+                p.position.y -= p.userData.vy;
+                p.position.x += Math.sin(t * 0.9 + p.userData.sway) * 0.008;
+                p.rotation.z += p.userData.spin;
+                p.rotation.x += p.userData.spin * 0.5;
+                if (p.position.y < -8) p.position.y = 8;
+              });
+
+              haloMesh.rotation.z = t * 0.08;
+            }
+            renderer.render(scene, camera);
+            if (!prefersReduced) requestAnimationFrame(animate);
+          }
+          animate();
+        } catch (err) {
+          startFallbackCanvas();
+        }
+      }
+
+      /* ======================================================
+         8. RENDER FORMS OF MAA & INTERACTIVE GALLERY
+         ====================================================== */
+      function buildFormSacredArt(form) {
+        if (form.image) {
+          return `
+            <div class="form-photo-frame">
+              <img src="${form.image}" alt="${form.bn} (${form.en})" loading="lazy" />
+              <div class="form-photo-caption">${form.bn}</div>
+            </div>
+          `;
+        }
+        const accents = {
+          'lotus-abhaya': `<circle cx="150" cy="140" r="88" fill="none" stroke="#FFB45B" stroke-width="1.4" stroke-dasharray="4 4"/>
+            <path d="M150 56 C188 92, 188 188, 150 224 C112 188, 112 92, 150 56 Z" fill="rgba(181,42,34,0.45)" stroke="#D6AD60" stroke-width="1.5"/>
+            <path d="M66 140 C102 102, 198 102, 234 140 C198 178, 102 178, 66 140 Z" fill="rgba(142,21,27,0.4)" stroke="#D6AD60" stroke-width="1.5"/>
+            <circle cx="150" cy="140" r="24" fill="#B52A22" stroke="#FFE2A8" stroke-width="2"/>`,
+          'neel-padma': `<circle cx="150" cy="140" r="86" fill="rgba(24,52,98,0.45)" stroke="#D6AD60" stroke-width="1.5"/>
+            <path d="M150 62 C175 102, 175 152, 150 185 C125 152, 125 102, 150 62 Z" fill="#21468B" stroke="#E8CA8B" stroke-width="1.4"/>
+            <path d="M98 158 C122 122, 178 122, 202 158 C178 190, 122 190, 98 158 Z" fill="#183462" stroke="#D6AD60" stroke-width="1.3"/>
+            <circle cx="150" cy="128" r="10" fill="#FFB45B"/>`,
+          'adya-yantra': `<polygon points="150,52 228,188 72,188" fill="none" stroke="#D6AD60" stroke-width="1.8"/>
+            <polygon points="150,224 228,88 72,88" fill="none" stroke="#FFB45B" stroke-width="1.5"/>
+            <circle cx="150" cy="138" r="34" fill="rgba(142,21,27,0.55)" stroke="#E8CA8B" stroke-width="1.8"/>
+            <circle cx="150" cy="138" r="8" fill="#FFB45B"/>`,
+          'sacred-flame': `<circle cx="150" cy="140" r="82" fill="rgba(43,27,46,0.55)" stroke="#D6AD60" stroke-width="1.4"/>
+            <path d="M150 56 C188 106, 192 154, 150 202 C108 154, 112 106, 150 56 Z" fill="#C92A2A" stroke="#FFB45B" stroke-width="1.8"/>
+            <path d="M150 96 C172 124, 172 158, 150 184 C128 158, 128 124, 150 96 Z" fill="#FFB45B"/>`,
+          'shield-lotus': `<path d="M150 52 L218 82 V146 C218 192, 184 222, 150 236 C116 222, 82 192, 82 146 V82 Z" fill="rgba(142,21,27,0.48)" stroke="#D6AD60" stroke-width="1.8"/>
+            <circle cx="150" cy="140" r="32" fill="none" stroke="#FFB45B" stroke-width="1.5"/>
+            <circle cx="150" cy="140" r="10" fill="#FFB45B"/>`,
+          'fruit-offering': `<circle cx="150" cy="140" r="84" fill="rgba(142,21,27,0.32)" stroke="#D6AD60" stroke-width="1.4"/>
+            <path d="M84 176 H216 L196 206 H104 Z" fill="#8C5D24" stroke="#E8CA8B" stroke-width="1.4"/>
+            <circle cx="132" cy="156" r="18" fill="#E07A2B" stroke="#FFD166" stroke-width="1.2"/>
+            <circle cx="168" cy="156" r="18" fill="#C92A2A" stroke="#FFD166" stroke-width="1.2"/>
+            <circle cx="150" cy="132" r="17" fill="#FFB45B" stroke="#FFF2D6" stroke-width="1.2"/>`,
+          'crescent-crown': `<circle cx="150" cy="140" r="82" fill="rgba(94,22,36,0.45)" stroke="#D6AD60" stroke-width="1.4"/>
+            <path d="M116 112 A42 42 0 1 0 184 112 A34 34 0 1 1 116 112 Z" fill="#FFB45B"/>
+            <ellipse cx="150" cy="156" rx="14" ry="22" fill="#E8CA8B"/>
+            <circle cx="150" cy="156" r="6" fill="#8E151B"/>`
+        };
+        return `
+          <svg viewBox="0 0 300 280" width="100%" style="max-width:320px;" role="img" aria-label="${form.bn} (${form.en}) প্রতীকী চিত্র">
+            <defs>
+              <radialGradient id="formGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFB45B" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="${form.accent}" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="150" cy="140" r="126" fill="url(#formGlow)"/>
+            ${accents[form.motif] || accents['lotus-abhaya']}
+            <text x="150" y="256" text-anchor="middle" fill="#E8CA8B" font-family="Noto Serif Bengali, serif" font-size="18" font-weight="700">${form.bn}</text>
+          </svg>
+        `;
+      }
+
+      let activeForm = MAA_FORMS[0];
+      const formsTabsEl = document.getElementById('formsTabs');
+      const formArtStage = document.getElementById('formArtStage');
+
+      function renderFormDetail(form) {
+        activeForm = form;
+        formArtStage.classList.remove('revealing');
+        void formArtStage.offsetWidth;
+        formArtStage.classList.add('revealing');
+        formArtStage.innerHTML = buildFormSacredArt(form);
+
+        document.getElementById('formTraditionMeta').textContent = form.tradition;
+        document.getElementById('formTitleBn').textContent = form.bn;
+        document.getElementById('formTitleEn').textContent = form.en;
+        document.getElementById('formDesc').textContent = form.desc;
+        document.getElementById('formTemplesText').textContent = form.temples;
+
+        Array.from(formsTabsEl.children).forEach((btn, idx) => {
+          const isMatch = MAA_FORMS[idx].id === form.id;
+          btn.classList.toggle('active', isMatch);
+          btn.setAttribute('aria-selected', String(isMatch));
+        });
+      }
+
+      MAA_FORMS.forEach((form) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'form-tab';
+        btn.setAttribute('role', 'tab');
+        btn.innerHTML = `
+          <span class="form-tab-thumb"><img src="${form.image}" alt="" loading="lazy" /></span>
+          <span class="form-tab-bn">${form.bn}</span>
+          <span class="form-tab-en">${form.en}</span>
+        `;
+        btn.addEventListener('click', () => renderFormDetail(form));
+        formsTabsEl.appendChild(btn);
+      });
+      renderFormDetail(MAA_FORMS[0]);
+
+      document.getElementById('formVisitTempleBtn').addEventListener('click', () => {
+        selectTempleById(activeForm.templeId);
+        document.getElementById('temples').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      document.getElementById('formPlaySongBtn').addEventListener('click', () => {
+        selectMusicCategory(activeForm.musicKey, true);
+        document.getElementById('music').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      /* ======================================================
+         9. TEMPLES & WEST BENGAL INTERACTIVE MAP
+         ====================================================== */
+      let activeTemple = TEMPLES[1]; // Default Dakshineswar
+      const templeStrip = document.getElementById('templeSelectorStrip');
+      const mapMarkersGroup = document.getElementById('wbMapMarkers');
+
+      function buildTempleArchitectureSvg(temple) {
+        return `
+          <svg viewBox="0 0 480 220" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${temple.bn} স্থাপত্য চিত্র">
+            <defs>
+              <radialGradient id="skyT" cx="50%" cy="62%" r="60%">
+                <stop offset="0%" stop-color="#FFB45B" stop-opacity="0.38"/>
+                <stop offset="55%" stop-color="#8E151B" stop-opacity="0.24"/>
+                <stop offset="100%" stop-color="#10182C" stop-opacity="0.96"/>
+              </radialGradient>
+            </defs>
+            <rect width="480" height="220" fill="url(#skyT)"/>
+            <circle cx="240" cy="110" r="68" fill="rgba(255,180,91,0.12)"/>
+            <!-- Traditional Bengali Temple Silhouette -->
+            <path d="M110 198 H370 V182 H110 Z" fill="#2E1315" stroke="#D6AD60" stroke-width="1"/>
+            <path d="M150 182 V118 C180 96, 300 96, 330 118 V182 Z" fill="#4B1418" stroke="#D6AD60" stroke-width="1.4"/>
+            <path d="M192 112 L212 68 L240 30 L268 68 L288 112 Z" fill="#68191E" stroke="#E8CA8B" stroke-width="1.4"/>
+            <path d="M164 114 L176 80 L190 114 Z M290 114 L304 80 L316 114 Z" fill="#5A151A" stroke="#D6AD60" stroke-width="1"/>
+            <!-- Sanctum Arch -->
+            <path d="M222 182 V140 C222 126, 258 126, 258 140 V182 Z" fill="#18090A" stroke="#FFB45B" stroke-width="1.2"/>
+            <circle cx="240" cy="156" r="6" fill="#FFB45B" opacity="0.85"/>
+          </svg>
+          <div class="temple-visual-caption">
+            <span>${temple.arch}</span>
+            <span>${temple.form}</span>
+          </div>
+        `;
+      }
+
+      function renderTemple(temple) {
+        activeTemple = temple;
+        document.getElementById('templeVisualHeader').innerHTML = buildTempleArchitectureSvg(temple);
+        document.getElementById('templeNameBn').textContent = `${temple.bn} · ${temple.en}`;
+        document.getElementById('templeMetaRow').textContent = `${temple.location} · ${temple.form}`;
+        document.getElementById('templeHistory').textContent = temple.history;
+        document.getElementById('templeSignificance').textContent = temple.significance;
+
+        Array.from(templeStrip.children).forEach((el) => {
+          el.classList.toggle('active', el.dataset.id === temple.id);
+        });
+        Array.from(mapMarkersGroup.children).forEach((el) => {
+          el.classList.toggle('active', el.dataset.id === temple.id);
+        });
+      }
+
+      function selectTempleById(id) {
+        const found = TEMPLES.find((t) => t.id === id);
+        if (found) renderTemple(found);
+      }
+      window.selectTempleById = selectTempleById;
+
+      TEMPLES.forEach((temple) => {
+        // Selector button
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'temple-pill-btn';
+        btn.dataset.id = temple.id;
+        btn.innerHTML = `<span class="temple-pill-bn">${temple.bn}</span><span class="temple-pill-loc">${temple.location}</span>`;
+        btn.addEventListener('click', () => renderTemple(temple));
+        templeStrip.appendChild(btn);
+
+        // SVG Map Marker
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('class', 'map-marker');
+        g.setAttribute('tabindex', '0');
+        g.setAttribute('role', 'button');
+        g.setAttribute('aria-label', `${temple.bn} নির্বাচন করুন`);
+        g.dataset.id = temple.id;
+
+        const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        halo.setAttribute('cx', temple.mapX);
+        halo.setAttribute('cy', temple.mapY);
+        halo.setAttribute('r', '11');
+        halo.setAttribute('fill', 'rgba(255, 180, 91, 0.24)');
+
+        const core = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        core.setAttribute('class', 'pin-core');
+        core.setAttribute('cx', temple.mapX);
+        core.setAttribute('cy', temple.mapY);
+        core.setAttribute('r', '5.5');
+
+        const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+        title.textContent = `${temple.bn} (${temple.en})`;
+
+        g.appendChild(halo);
+        g.appendChild(core);
+        g.appendChild(title);
+        g.addEventListener('click', () => renderTemple(temple));
+        g.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            renderTemple(temple);
+          }
+        });
+        mapMarkersGroup.appendChild(g);
+      });
+      renderTemple(activeTemple);
+
+      // Temple Modal ("Explore Temple")
+      const templeModal = document.getElementById('templeModal');
+      const templeModalContent = document.getElementById('templeModalContent');
+      document.getElementById('exploreTempleBtn').addEventListener('click', () => {
+        templeModalContent.innerHTML = `
+          <span style="color: var(--diya); font-size: 0.85rem;">মন্দির পরিক্রমা · ${activeTemple.location}</span>
+          <h3 id="modalTempleTitle" style="font-family: var(--font-serif-bn); font-size: 1.85rem; color: var(--ivory); margin: 6px 0 4px;">${activeTemple.bn}</h3>
+          <p style="color: var(--gold); margin-bottom: 18px;">${activeTemple.en} · ${activeTemple.form}</p>
+          <div style="height: 190px; border-radius: 12px; overflow: hidden; margin-bottom: 20px; border: 1px solid var(--hairline);">${buildTempleArchitectureSvg(activeTemple)}</div>
+          <p style="color: var(--ivory-muted); margin-bottom: 14px; line-height: 1.75;"><strong style="color: var(--gold-soft);">ইতিহাস:</strong> ${activeTemple.history}</p>
+          <p style="color: var(--ivory-muted); margin-bottom: 14px; line-height: 1.75;"><strong style="color: var(--gold-soft);">ধর্মীয় তাৎপর্য:</strong> ${activeTemple.significance}</p>
+          <p style="color: var(--ivory-muted); line-height: 1.75;"><strong style="color: var(--gold-soft);">বিশেষ বিবরণ:</strong> ${activeTemple.details}</p>
+        `;
+        templeModal.classList.add('open');
+      });
+      document.getElementById('closeTempleModal').addEventListener('click', () => templeModal.classList.remove('open'));
+      templeModal.addEventListener('click', (e) => {
+        if (e.target === templeModal) templeModal.classList.remove('open');
+      });
+
+      /* ======================================================
+         10. YOUTUBE IFRAME PLAYER API & PERSISTENT MUSIC PLAYER
+         ====================================================== */
+      let ytPlayer = null;
+      let ytReady = false;
+      let currentCategoryIdx = 0;
+      let isPlaying = false;
+      let progressTimer = null;
+      let pendingPlayCategoryIdx = null;
+
+      const musicGrid = document.getElementById('musicCategoriesGrid');
+      const drawerItems = document.getElementById('drawerPlaylistItems');
+      const playPauseBtn = document.getElementById('playerPlayPauseBtn');
+      const playIcon = document.getElementById('playIcon');
+      const pauseIcon = document.getElementById('pauseIcon');
+      const seekBar = document.getElementById('playerSeekBar');
+      const currentTimeEl = document.getElementById('playerCurrentTime');
+      const durationEl = document.getElementById('playerDuration');
+      const titleEl = document.getElementById('playerSongTitle');
+      const artistEl = document.getElementById('playerArtistAlbum');
+      const noticeBox = document.getElementById('playerNotice');
+      const noticeText = document.getElementById('playerNoticeText');
+      const fallbackLink = document.getElementById('playerFallbackLink');
+
+      function formatTime(sec) {
+        if (!sec || !isFinite(sec) || sec <= 0) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return m + ':' + (s < 10 ? '0' + s : s);
+      }
+
+      function showNotice(msg, linkUrl) {
+        noticeText.textContent = msg;
+        if (linkUrl) {
+          fallbackLink.href = linkUrl;
+          fallbackLink.style.display = 'inline';
+        } else {
+          fallbackLink.style.display = 'none';
+        }
+        noticeBox.classList.add('show');
+      }
+
+      function hideNotice() {
+        noticeBox.classList.remove('show');
+      }
+
+      function updatePlayIcons(playing) {
+        isPlaying = playing;
+        playIcon.style.display = playing ? 'none' : 'block';
+        pauseIcon.style.display = playing ? 'block' : 'none';
+      }
+
+      function renderMusicUI() {
+        musicGrid.innerHTML = '';
+        drawerItems.innerHTML = '';
+
+        MUSIC_CATEGORIES.forEach((cat, idx) => {
+          const parsed = parseYouTubeSource(cat.source);
+          const hasSource = parsed.type !== 'missing';
+
+          // Section Card
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'music-cat-card' + (idx === currentCategoryIdx ? ' active' : '');
+          card.innerHTML = `
+            <div>
+              <div class="music-cat-bn">${cat.bn}</div>
+              <div class="music-cat-en">${cat.en}</div>
+              <p class="music-cat-desc">${cat.desc}</p>
+            </div>
+            <div class="music-cat-footer">
+              <span>${hasSource ? (idx === currentCategoryIdx && isPlaying ? 'এখন চলছে...' : 'শুনুন · Play') : 'সংগ্রহ প্রস্তুতিপর্বে'}</span>
+              <span>▶</span>
+            </div>
+          `;
+          card.addEventListener('click', () => loadAndPlayCategory(idx, true));
+          musicGrid.appendChild(card);
+
+          // Drawer Item
+          const dBtn = document.createElement('button');
+          dBtn.type = 'button';
+          dBtn.className = 'playlist-item-btn' + (idx === currentCategoryIdx ? ' active' : '');
+          dBtn.innerHTML = `<div style="color: var(--ivory); font-weight:600;">${cat.bn}</div><div style="color: var(--gold); font-size:0.74rem;">${cat.en}</div>`;
+          dBtn.addEventListener('click', () => loadAndPlayCategory(idx, true));
+          drawerItems.appendChild(dBtn);
+        });
+      }
+
+      function loadAndPlayCategory(idx, autoplayRequested) {
+        currentCategoryIdx = idx;
+        let cat = MUSIC_CATEGORIES[idx];
+        let parsed = parseYouTubeSource(cat.source);
+
+        if (parsed.type === 'missing') {
+          if (cat.fallbackKey) {
+            const fbIdx = MUSIC_CATEGORIES.findIndex((c) => c.key === cat.fallbackKey);
+            if (fbIdx >= 0) {
+              const fbCat = MUSIC_CATEGORIES[fbIdx];
+              const fbParsed = parseYouTubeSource(fbCat.source);
+              titleEl.textContent = `${cat.bn} (${fbCat.bn} থেকে সংযুক্ত)`;
+              artistEl.textContent = `${cat.artist} · YouTube প্লেলিস্ট`;
+              parsed = fbParsed;
+              showNotice(`"${cat.bn}"-এর নিজস্ব প্লেলিস্ট আইডি এখনও সেট করা হয়নি; "${fbCat.bn}" চালানো হচ্ছে।`, parsed.url);
+            }
+          } else {
+            titleEl.textContent = cat.bn;
+            artistEl.textContent = 'প্লেলিস্ট আইডি অনুপস্থিত (PLAYLIST_SOURCES-এ যোগ করুন)';
+            showNotice('এই বিভাগের জন্য YouTube Playlist ID কনফিগার করা হয়নি।', null);
+            renderMusicUI();
+            return;
+          }
+        } else {
+          hideNotice();
+          titleEl.textContent = `${cat.bn} — ${cat.en}`;
+          artistEl.textContent = cat.artist;
+        }
+
+        renderMusicUI();
+
+        if (!ytReady || !ytPlayer) {
+          pendingPlayCategoryIdx = { parsed, autoplayRequested };
+          return;
+        }
+
+        try {
+          if (parsed.type === 'playlist') {
+            if (autoplayRequested) {
+              ytPlayer.loadPlaylist({ list: parsed.id, listType: 'playlist' });
+            } else {
+              ytPlayer.cuePlaylist({ list: parsed.id, listType: 'playlist' });
+            }
+          } else if (parsed.type === 'video') {
+            if (autoplayRequested) {
+              ytPlayer.loadVideoById(parsed.id);
+            } else {
+              ytPlayer.cueVideoById(parsed.id);
+            }
+          }
+        } catch (err) {
+          showNotice('YouTube প্লেয়ারে ভিডিও লোড করতে সমস্যা হয়েছে।', parsed.url);
+        }
+      }
+
+      window.selectMusicCategory = function (key, autoPlay = true) {
+        const idx = MUSIC_CATEGORIES.findIndex((c) => c.key === key);
+        if (idx >= 0) loadAndPlayCategory(idx, autoPlay);
+      };
+
+      function startProgressSync() {
+        stopProgressSync();
+        progressTimer = setInterval(() => {
+          if (!ytPlayer || !ytReady || typeof ytPlayer.getCurrentTime !== 'function') return;
+          const cur = ytPlayer.getCurrentTime() || 0;
+          const dur = ytPlayer.getDuration() || 0;
+          currentTimeEl.textContent = formatTime(cur);
+          if (dur > 0) {
+            durationEl.textContent = formatTime(dur);
+            seekBar.value = String(Math.round((cur / dur) * 100));
+          } else {
+            durationEl.textContent = isPlaying ? 'LIVE' : '0:00';
+            seekBar.value = '0';
+          }
+          const vData = ytPlayer.getVideoData ? ytPlayer.getVideoData() : null;
+          if (vData && vData.title) {
+            titleEl.textContent = vData.title;
+          }
+        }, 500);
+      }
+
+      function stopProgressSync() {
+        if (progressTimer) {
+          clearInterval(progressTimer);
+          progressTimer = null;
+        }
+      }
+
+      // Load YouTube IFrame API dynamically
+      window.onYouTubeIframeAPIReady = function () {
+        const initialParsed = parseYouTubeSource(MUSIC_CATEGORIES[0].source);
+        ytPlayer = new YT.Player('ytPlayerMount', {
+          height: '124',
+          width: '220',
+          videoId: initialParsed.type === 'video' ? initialParsed.id : undefined,
+          playerVars: {
+            playsinline: 1,
+            rel: 0,
+            modestbranding: 1,
+            origin: window.location.origin
+          },
+          events: {
+            onReady: function () {
+              ytReady = true;
+              ytPlayer.setVolume(75);
+              if (pendingPlayCategoryIdx) {
+                const { parsed, autoplayRequested } = pendingPlayCategoryIdx;
+                pendingPlayCategoryIdx = null;
+                if (parsed.type === 'video') {
+                  autoplayRequested ? ytPlayer.loadVideoById(parsed.id) : ytPlayer.cueVideoById(parsed.id);
+                } else if (parsed.type === 'playlist') {
+                  autoplayRequested ? ytPlayer.loadPlaylist({ list: parsed.id }) : ytPlayer.cuePlaylist({ list: parsed.id });
+                }
+              }
+            },
+            onStateChange: function (event) {
+              if (event.data === YT.PlayerState.PLAYING) {
+                updatePlayIcons(true);
+                startProgressSync();
+                renderMusicUI();
+                const vData = ytPlayer.getVideoData ? ytPlayer.getVideoData() : null;
+                if (vData && vData.title) titleEl.textContent = vData.title;
+                if (vData && vData.author) artistEl.textContent = vData.author + ' · ' + MUSIC_CATEGORIES[currentCategoryIdx].bn;
+              } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+                updatePlayIcons(false);
+                stopProgressSync();
+                renderMusicUI();
+              }
+            },
+            onError: function () {
+              updatePlayIcons(false);
+              stopProgressSync();
+              const parsed = parseYouTubeSource(MUSIC_CATEGORIES[currentCategoryIdx].source);
+              showNotice('এই ভিডিওটি এম্বেড প্লেয়ারে সীমাবদ্ধ বা অনুপলব্ধ হতে পারে।', parsed.url);
+            }
+          }
+        });
+      };
+
+      const ytScript = document.createElement('script');
+      ytScript.src = 'https://www.youtube.com/iframe_api';
+      ytScript.async = true;
+      ytScript.onerror = function () {
+        showNotice('YouTube প্লেয়ার API লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।', 'https://www.youtube.com');
+      };
+      document.head.appendChild(ytScript);
+
+      playPauseBtn.addEventListener('click', () => {
+        if (!ytReady || !ytPlayer) {
+          loadAndPlayCategory(currentCategoryIdx, true);
+          return;
+        }
+        if (isPlaying) {
+          ytPlayer.pauseVideo();
+        } else {
+          ytPlayer.playVideo();
+        }
+      });
+
+      document.getElementById('playerPrevBtn').addEventListener('click', () => {
+        const nextIdx = (currentCategoryIdx - 1 + MUSIC_CATEGORIES.length) % MUSIC_CATEGORIES.length;
+        loadAndPlayCategory(nextIdx, true);
+      });
+
+      document.getElementById('playerNextBtn').addEventListener('click', () => {
+        const nextIdx = (currentCategoryIdx + 1) % MUSIC_CATEGORIES.length;
+        loadAndPlayCategory(nextIdx, true);
+      });
+
+      seekBar.addEventListener('input', () => {
+        if (!ytReady || !ytPlayer) return;
+        const dur = ytPlayer.getDuration();
+        if (dur > 0) {
+          ytPlayer.seekTo((Number(seekBar.value) / 100) * dur, true);
+        }
+      });
+
+      document.getElementById('playerVolumeSlider').addEventListener('input', (e) => {
+        if (ytReady && ytPlayer) ytPlayer.setVolume(Number(e.target.value));
+      });
+
+      const playlistToggleBtn = document.getElementById('playlistToggleBtn');
+      const playlistDrawer = document.getElementById('playlistDrawer');
+      playlistToggleBtn.addEventListener('click', () => {
+        const open = playlistDrawer.classList.toggle('open');
+        playlistToggleBtn.setAttribute('aria-expanded', String(open));
+      });
+
+      const ytPlayerHost = document.getElementById('ytPlayerHost');
+      document.getElementById('toggleVideoPreviewBtn').addEventListener('click', () => {
+        ytPlayerHost.classList.toggle('visible');
+      });
+
+      document.getElementById('heroListenBtn').addEventListener('click', () => {
+        loadAndPlayCategory(0, true);
+        document.getElementById('music').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      renderMusicUI();
+
+      /* ======================================================
+         11. VIRTUAL PUJA INTERACTIONS
+         ====================================================== */
+      let flowersCount = 0;
+      let litDiyasCount = 0;
+      const offeredFlowersPile = document.getElementById('offeredFlowersPile');
+      const pujaMessageBox = document.getElementById('pujaMessageBox');
+      const pujaCounterText = document.getElementById('pujaCounterText');
+      const pujaDiyas = document.querySelectorAll('.puja-diya');
+      const pujaTopBell = document.getElementById('pujaTopBell');
+
+      const PUJA_MESSAGES = [
+        'জয় মা কালী — আপনার ভক্তির লাল জবা মায়ের চরণে অর্পিত হলো।',
+        'প্রদীপের পবিত্র আলোয় অন্তর ও গৃহ আলোকিত হোক।',
+        'ঘণ্টার মঙ্গল ধ্বনিতে মায়ের শান্তি ও আশীর্বাদ বর্ষিত হোক।',
+        'জয় তারা, জয় কালী — মায়ের করুণায় সকল পথ সুগম হোক।'
+      ];
+
+      function toBengaliNum(n) {
+        const digits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        return String(n).replace(/\d/g, (d) => digits[Number(d)]);
+      }
+
+      function updatePujaCounter() {
+        pujaCounterText.textContent = `অর্পিত জবা ফুল: ${toBengaliNum(flowersCount)} · প্রজ্জ্বলিত দীপ: ${toBengaliNum(litDiyasCount)}/৩`;
+      }
+
+      function spawnHibiscus(leftPct, topPct) {
+        if (offeredFlowersPile.children.length > 26) {
+          offeredFlowersPile.removeChild(offeredFlowersPile.firstChild);
+        }
+        const fl = document.createElement('div');
+        fl.className = 'offered-hibiscus';
+        fl.style.left = leftPct + '%';
+        fl.style.top = topPct + '%';
+        fl.style.setProperty('--rot', Math.round((Math.random() - 0.5) * 60) + 'deg');
+        fl.innerHTML = `
+          <svg viewBox="0 0 36 36" width="30" height="30" aria-hidden="true">
+            <g fill="#C92A2A" stroke="#FFB45B" stroke-width="0.6">
+              <circle cx="18" cy="9" r="6"/><circle cx="27" cy="16" r="6"/><circle cx="23" cy="26" r="6"/>
+              <circle cx="13" cy="26" r="6"/><circle cx="9" cy="16" r="6"/>
+            </g>
+            <circle cx="18" cy="18" r="3.5" fill="#FFD166"/>
+          </svg>
+        `;
+        offeredFlowersPile.appendChild(fl);
+      }
+
+      document.getElementById('btnOfferHibiscus').addEventListener('click', () => {
+        flowersCount += 1;
+        spawnHibiscus(32 + Math.random() * 36, 44 + Math.random() * 26);
+        pujaMessageBox.textContent = PUJA_MESSAGES[0];
+        updatePujaCounter();
+      });
+
+      document.getElementById('btnLightDiya').addEventListener('click', () => {
+        if (litDiyasCount < 3) {
+          pujaDiyas[litDiyasCount].classList.add('lit');
+          litDiyasCount += 1;
+        }
+        pujaMessageBox.textContent = PUJA_MESSAGES[1];
+        updatePujaCounter();
+      });
+
+      function triggerPujaBell() {
+        pujaTopBell.classList.remove('ringing');
+        void pujaTopBell.offsetWidth;
+        pujaTopBell.classList.add('ringing');
+        playBellSound();
+        pujaMessageBox.textContent = PUJA_MESSAGES[2];
+      }
+
+      document.getElementById('btnRingBell').addEventListener('click', triggerPujaBell);
+      pujaTopBell.addEventListener('click', triggerPujaBell);
+
+      document.getElementById('btnPushpanjali').addEventListener('click', () => {
+        for (let i = 0; i < 5; i++) {
+          setTimeout(() => {
+            flowersCount += 1;
+            spawnHibiscus(26 + Math.random() * 48, 38 + Math.random() * 34);
+            updatePujaCounter();
+          }, i * 110);
+        }
+        pujaMessageBox.textContent = PUJA_MESSAGES[3];
+      });
+
+      document.getElementById('btnResetPuja').addEventListener('click', () => {
+        flowersCount = 0;
+        litDiyasCount = 0;
+        offeredFlowersPile.innerHTML = '';
+        pujaDiyas.forEach((d) => d.classList.remove('lit'));
+        pujaMessageBox.textContent = 'মায়ের চরণে ভক্তিভরে ফুল ও দীপ অর্পণ করুন।';
+        updatePujaCounter();
+      });
+
+      /* ======================================================
+         12. SANDHYA AARTI CEREMONY
+         ====================================================== */
+      let aartiActive = false;
+      let aartiSoundOn = false;
+      let aartiBellLoop = null;
+      let aartiShankhaLoop = null;
+      const aartiStage = document.getElementById('aartiStage');
+      const toggleAartiBtn = document.getElementById('toggleAartiBtn');
+      const aartiSoundBtn = document.getElementById('aartiSoundBtn');
+      const aartiStatusText = document.getElementById('aartiStatusText');
+      const aartiBellVisual = document.getElementById('aartiBellVisual');
+
+      function swingAartiBellVisual() {
+        if (!aartiBellVisual) return;
+        aartiBellVisual.classList.remove('ringing');
+        void aartiBellVisual.offsetWidth;
+        aartiBellVisual.classList.add('ringing');
+      }
+
+      function clearAartiSoundLoops() {
+        if (aartiBellLoop) {
+          clearInterval(aartiBellLoop);
+          aartiBellLoop = null;
+        }
+        if (aartiShankhaLoop) {
+          clearInterval(aartiShankhaLoop);
+          aartiShankhaLoop = null;
+        }
+      }
+
+      function syncAartiSound() {
+        clearAartiSoundLoops();
+        if (aartiActive && aartiSoundOn) {
+          const chimeAartiBell = () => {
+            swingAartiBellVisual();
+            playBellSound({ variant: 'aarti', volume: 0.78 });
+          };
+
+          chimeAartiBell();
+          playShankhaSound({ volume: 0.76 });
+          // Real temple bell recording lasts ~9s; re-strike cleanly every 3.4s while decaying
+          aartiBellLoop = setInterval(chimeAartiBell, 3400);
+          // Real shankha recording lasts ~12s; repeat smoothly every 14.5s
+          aartiShankhaLoop = setInterval(() => {
+            if (aartiActive && aartiSoundOn) {
+              playShankhaSound({ volume: 0.76 });
+            }
+          }, 14500);
+        } else {
+          stopAllBellAudios();
+          stopActiveShankha();
+        }
+      }
+
+      toggleAartiBtn.addEventListener('click', () => {
+        aartiActive = !aartiActive;
+        aartiStage.classList.toggle('active', aartiActive);
+        toggleAartiBtn.textContent = aartiActive ? 'সন্ধ্যা আরতি থামান' : 'সন্ধ্যা আরতি শুরু করুন';
+        aartiStatusText.textContent = aartiActive
+          ? 'জয় মা কালী · পঞ্চপ্রদীপ ও ধূপের আরতি চলছে...'
+          : 'আরতি আরম্ভ করতে নিচের বোতামে ক্লিক করুন।';
+        syncAartiSound();
+      });
+
+      aartiSoundBtn.addEventListener('click', () => {
+        aartiSoundOn = !aartiSoundOn;
+        aartiSoundBtn.textContent = aartiSoundOn ? 'ঘণ্টা ও শঙ্খধ্বনি: চালু' : 'ঘণ্টা ও শঙ্খধ্বনি: বন্ধ';
+        if (aartiActive) {
+          syncAartiSound();
+        } else if (aartiSoundOn) {
+          swingAartiBellVisual();
+          playBellSound({ variant: 'aarti', volume: 0.82 });
+          playShankhaSound({ volume: 0.8 });
+        } else {
+          stopAllBellAudios();
+          stopActiveShankha();
+        }
+      });
+
+      /* ======================================================
+         13. AARTI PETALS, ESCAPE KEY & ATMOSPHERE INIT
+         ====================================================== */
+      const aartiPetalLayer = document.getElementById('aartiPetalLayer');
+      if (aartiPetalLayer) {
+        for (let i = 0; i < 6; i++) {
+          const ap = document.createElement('span');
+          ap.className = 'css-petal';
+          ap.style.left = (10 + Math.random() * 80) + '%';
+          ap.style.animationDuration = (8 + Math.random() * 6) + 's';
+          ap.style.animationDelay = (-Math.random() * 9) + 's';
+          aartiPetalLayer.appendChild(ap);
+        }
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && templeModal.classList.contains('open')) {
+          templeModal.classList.remove('open');
+        }
+      });
+
+      let heroAtmosInitialized = false;
+      function safeInitAtmosphere() {
+        if (heroAtmosInitialized) return;
+        heroAtmosInitialized = true;
+        initHeroAtmosphere();
+      }
+      if (document.readyState === 'complete') {
+        safeInitAtmosphere();
+      } else {
+        window.addEventListener('DOMContentLoaded', safeInitAtmosphere);
+      }
+    })();
+  </script>
+</body>
+</html>
